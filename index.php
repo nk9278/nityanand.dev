@@ -1,5 +1,30 @@
 <?php
 declare(strict_types=1);
+$debugMode = isset($_GET['debug']) && is_string($_GET['debug']) && hash_equals('ee23b0c7f4e0ca6191b154457964019573f3dfe8ed14471f', $_GET['debug']);
+$GLOBALS['debug_messages'] = [];
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+set_error_handler(static function ($severity, $message, $file, $line) {
+    if (!(error_reporting() & $severity)) return false;
+    $GLOBALS['debug_messages'][] = ['type'=>'PHP warning/notice','message'=>(string)$message,'file'=>(string)$file,'line'=>(int)$line];
+    error_log('[site debug] '.$message.' in '.$file.':'.$line);
+    return true;
+});
+register_shutdown_function(static function () use ($debugMode) {
+    $e = error_get_last();
+    if ($e && in_array($e['type'], [E_ERROR,E_PARSE,E_CORE_ERROR,E_COMPILE_ERROR,E_USER_ERROR], true)) {
+        $GLOBALS['debug_messages'][] = ['type'=>'FATAL PHP ERROR','message'=>(string)$e['message'],'file'=>(string)$e['file'],'line'=>(int)$e['line']];
+    }
+    if (!$debugMode) return;
+    echo '<pre style="white-space:pre-wrap;background:#fff4e5;color:#24180c;padding:20px;margin:20px;border:2px solid #c87918">';
+    echo "TEMPORARY PHP DIAGNOSTICS\n";
+    if (!$GLOBALS['debug_messages']) echo "No PHP warning or fatal error captured in this request.";
+    foreach ($GLOBALS['debug_messages'] as $m) {
+        echo "\n".$m['type']."\n".htmlspecialchars($m['message'], ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8')."\nFile: ".htmlspecialchars($m['file'], ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8')."\nLine: ".$m['line']."\n";
+    }
+    echo '</pre>';
+});
 // Private PHP diagnostics. Logs are stored in public_html/error-logs
 // but direct HTTP access is denied by error-logs/.htaccess.
 $diagnosticDir = __DIR__ . '/error-logs';

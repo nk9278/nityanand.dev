@@ -1,0 +1,73 @@
+name: PHP Diagnostic Agent
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: PHP ${{ matrix.php }} audit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: json, mbstring
+          coverage: none
+      - name: Report PHP runtime and extensions
+        run: |
+          php -v
+          php -m
+          php -r 'foreach (["json", "mbstring"] as $ext) { if (!extension_loaded($ext)) { fwrite(STDERR, "MISSING PHP EXTENSION: $ext\\n"); exit(1); } }'
+      - name: Lint every PHP file
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            php -l "$file"
+          done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
+      - name: Check required deployment files
+        run: |
+          test -f index.php
+          test -f bootstrap.php
+          test -f admin/index.php
+          test -f submit.php
+          test -f .htaccess
+          test -f assets/style.css
+          test -f assets/app.js
+      - name: Smoke test homepage and admin using PHP built-in server
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p storage
+          php -S 127.0.0.1:8080 -t . > /tmp/php-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --silent --output /dev/null http://127.0.0.1:8080/index.php; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --show-error http://127.0.0.1:8080/index.php -o /tmp/home.html
+          grep -q 'I build digital products' /tmp/home.html
+          curl --fail --silent --show-error http://127.0.0.1:8080/admin/index.php -o /tmp/admin.html
+          grep -q 'Admin access' /tmp/admin.html
+          echo 'Homepage and admin PHP smoke tests passed.'
+      - name: Upload PHP server log if smoke test fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: php-server-log-${{ matrix.php }}
+          path: /tmp/php-server.log
+          if-no-files-found: ignore

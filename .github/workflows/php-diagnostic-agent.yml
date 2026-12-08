@@ -1,13 +1,12 @@
-name: PHP Diagnostic Agent
-
+name: PHP Diagnostics and SEO Regression Checks
 on:
   push:
+    branches: [main, "implementation/**"]
+  pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   audit:
     name: PHP ${{ matrix.php }} audit
@@ -17,54 +16,42 @@ jobs:
       matrix:
         php: ['8.1', '8.2', '8.3', '8.4']
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: json, mbstring
           coverage: none
-      - name: Report PHP runtime and extensions
-        run: |
-          php -v
-          php -m
-          php -r 'foreach (["json", "mbstring"] as $ext) { if (!extension_loaded($ext)) { fwrite(STDERR, "MISSING PHP EXTENSION: $ext\\n"); exit(1); } }'
       - name: Lint every PHP file
         shell: bash
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do
-            echo "Checking $file"
-            php -l "$file"
-          done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
-      - name: Check required deployment files
+          while IFS= read -r -d '' file; do php -l "$file"; done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
+      - name: Check deployment files, portrait and removed unsafe code
         run: |
-          test -f index.php
-          test -f bootstrap.php
-          test -f admin/index.php
-          test -f submit.php
-          test -f .htaccess
-          test -f assets/style.css
-          test -f assets/app.js
-      - name: Smoke test homepage and admin using PHP built-in server
+          set -euo pipefail
+          for file in index.php bootstrap.php admin/index.php submit.php .htaccess assets/style.css assets/app.js sitemap.xml; do test -s "$file"; done
+          test -s assets/founder-portrait.webp
+          ! grep -R "ee23b0c7f4e0ca6191b154457964019573f3dfe8ed14471f" --include='*.php' .
+          ! grep -R "<iframe" --include='*.php' .
+      - name: Smoke test homepage, local landing, services, portfolio and admin
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p storage
-          php -S 127.0.0.1:8080 -t . > /tmp/php-server.log 2>&1 &
+          php -S 127.0.0.1:8080 tests/router.php > /tmp/php-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 30); do
-            if curl --silent --output /dev/null http://127.0.0.1:8080/; then break; fi
-            sleep 1
+          for i in $(seq 1 30); do curl --silent --output /dev/null http://127.0.0.1:8080/ && break || sleep 1; done
+          for path in / /web-developer-lucknow /website-development /web-app-development /android-app-development /custom-software-development /portfolio /contact; do
+            code=$(curl --silent --output /tmp/page.html --write-out '%{http_code}' "http://127.0.0.1:8080$path")
+            test "$code" = "200"
+            grep -q '<title>' /tmp/page.html
           done
-          curl --fail --silent --show-error http://127.0.0.1:8080/ -o /tmp/home.html
-          grep -q 'I build digital products' /tmp/home.html
-          curl --fail --silent --show-error http://127.0.0.1:8080/admin/index.php -o /tmp/admin.html
-          grep -q 'Admin access' /tmp/admin.html
-          echo 'Homepage and admin PHP smoke tests passed.'
-      - name: Upload PHP server log if smoke test fails
+          curl --fail --silent --show-error http://127.0.0.1:8080/admin/ -o /tmp/admin.html
+          grep -q 'one-time token' /tmp/admin.html
+          echo 'PHP smoke tests passed.'
+      - name: Upload server log on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:

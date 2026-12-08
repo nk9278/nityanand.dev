@@ -1,3 +1,20 @@
-# Nityanand Personal Branding Website
+# Nityanand — Personal Branding Website
 
-Repository initialization is complete. The full PHP website source and deployment archive have not yet been uploaded. Do not deploy this repository until the complete project files are committed.
+PHP 8+ personal website for Nityanand, freelance full-stack developer in Lucknow. Black-and-white editorial styling, 19 portfolio entries, contact form and database-free JSON lead management.
+
+## Deploy
+1. Upload repository contents to the PHP document root.
+2. Use PHP 8.1+ with json and mbstring, Apache/LiteSpeed with mod_rewrite, and HTTPS.
+3. Ensure PHP can create a private directory one level above the document root. Otherwise storage/ is used; verify direct HTTP access is denied.
+4. Visit /admin/ to create your own username and password (minimum 14 characters). No default credentials are included.
+5. Submit a test enquiry and confirm it appears in /admin/.
+
+Leads and password hashes are stored in JSON files, not SQL. The app uses password_hash, CSRF tokens, secure HttpOnly SameSite session cookies, session regeneration, server-side validation, a honeypot and restrictive file permissions. Maintain server backups and verify storage permissions.
+
+## Routes
+/, /about, /services, /portfolio, /agencies, /contact, /privacy, /pricing, /work/{slug}, /admin/.
+
+## Before launch
+Replace the portrait placeholder with Nityanand's approved locally hosted photo. Confirm the canonical domain; sitemap and robots currently use nityanand.dev. Verify rewrite rules, PHP extensions, private storage permissions, HTTPS and admin access on the actual host. Configure Analytics/Search Console only after the correct properties and privacy details are in place.
+
+Client names and trademarks belong to their owners; shown as examples of my work.

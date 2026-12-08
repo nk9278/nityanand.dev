@@ -12,6 +12,11 @@ if (is_dir($diagnosticDir) && is_writable($diagnosticDir)) {
     ini_set('error_log', $diagnosticDir . '/php-errors.log');
 }
 error_reporting(E_ALL);
+// Create the private log on the first PHP request, even before an application error occurs.
+$diagnosticLog = $diagnosticDir . '/php-errors.log';
+if (is_dir($diagnosticDir) && is_writable($diagnosticDir) && !is_file($diagnosticLog)) {
+    error_log('[diagnostic] PHP error logging initialized.');
+}
 
 $private=dirname(__DIR__).'/nityanand-private';if(!is_dir($private))$private=__DIR__.'/storage';if(!is_dir($private))@mkdir($private,0700,true);@chmod($private,0700);
 define('STORE',$private);define('LEADS',STORE.'/leads.json');define('AUTH',STORE.'/admin.json');

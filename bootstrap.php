@@ -1,5 +1,18 @@
 <?php
 declare(strict_types=1);
+// Private PHP diagnostics. Logs are stored in public_html/error-logs
+// but direct HTTP access is denied by error-logs/.htaccess.
+$diagnosticDir = __DIR__ . '/error-logs';
+if (!is_dir($diagnosticDir)) {
+    @mkdir($diagnosticDir, 0750, true);
+}
+if (is_dir($diagnosticDir) && is_writable($diagnosticDir)) {
+    ini_set('log_errors', '1');
+    ini_set('display_errors', '0');
+    ini_set('error_log', $diagnosticDir . '/php-errors.log');
+}
+error_reporting(E_ALL);
+
 $private=dirname(__DIR__).'/nityanand-private';if(!is_dir($private))$private=__DIR__.'/storage';if(!is_dir($private))@mkdir($private,0700,true);@chmod($private,0700);
 define('STORE',$private);define('LEADS',STORE.'/leads.json');define('AUTH',STORE.'/admin.json');
 session_name('nityanand_admin');if(session_status()!==PHP_SESSION_ACTIVE){$https=!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off';session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>$https,'httponly'=>true,'samesite'=>'Strict']);session_start();}

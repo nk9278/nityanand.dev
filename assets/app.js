@@ -1,0 +1,1 @@
+const t=document.querySelector('.toggle'),n=document.querySelector('nav');if(t&&n)t.addEventListener('click',()=>{const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));n.classList.toggle('open',!o)});

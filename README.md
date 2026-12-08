@@ -1,3 +1,3 @@
 # Nityanand Personal Branding Website
 
-This repository contains the PHP personal branding website and server-side lead management system. See `DEPLOYMENT.md` for installation notes. The downloadable project archive is available from the ChatGPT conversation attachment.
+Repository initialization is complete. The full PHP website source and deployment archive have not yet been uploaded. Do not deploy this repository until the complete project files are committed.

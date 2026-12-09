@@ -13,7 +13,7 @@ RewriteRule ^work/([a-z0-9-]+)/?$ index.php [L,QSA]
 RewriteRule ^([a-z0-9-]+)/?$ index.php [L,QSA]
 </IfModule>
 <IfModule mod_setenvif.c>
-SetEnvIfNoCase Host "\\.hostingersite\\.com(:[0-9]+)?$" staging_host
+SetEnvIfNoCase Host "\.hostingersite\.com(:[0-9]+)?$" staging_host
 </IfModule>
 <IfModule mod_headers.c>
 Header always set X-Content-Type-Options "nosniff"

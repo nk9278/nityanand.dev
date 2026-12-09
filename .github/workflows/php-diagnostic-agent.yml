@@ -59,7 +59,7 @@ jobs:
           printf '%s' "$staging_robots" | grep -q 'Disallow: /'
           production_robots=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/robots.php)
           printf '%s' "$production_robots" | grep -q 'Sitemap: https://nityanand.dev/sitemap.xml'
-          grep -q 'RewriteRule \^robots\\\\.txt\\\$ robots.php' .htaccess
+          grep -Fq 'RewriteRule ^robots\.txt$ robots.php' .htaccess
           echo 'PHP smoke tests passed.'
       - name: Upload server log on failure
         if: failure()

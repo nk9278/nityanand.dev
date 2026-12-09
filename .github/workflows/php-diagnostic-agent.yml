@@ -30,8 +30,8 @@ jobs:
       - name: Check deployment files, portrait and removed unsafe code
         run: |
           set -euo pipefail
-          for file in index.php bootstrap.php admin/index.php submit.php .htaccess assets/style.css assets/app.js sitemap.xml; do test -s "$file"; done
-          test -s assets/founder-portrait.webp
+          for file in index.php bootstrap.php admin/index.php submit.php robots.php .htaccess assets/style.css assets/app.js sitemap.xml founder-portrait.jpg; do test -s "$file"; done
+          file --mime-type founder-portrait.jpg | grep -q 'image/jpeg'
           ! grep -R "ee23b0c7f4e0ca6191b154457964019573f3dfe8ed14471f" --include='*.php' .
           ! grep -R "<iframe" --include='*.php' .
       - name: Smoke test homepage, local landing, services, portfolio and admin
@@ -50,6 +50,16 @@ jobs:
           done
           curl --fail --silent --show-error http://127.0.0.1:8080/admin/ -o /tmp/admin.html
           grep -q 'one-time token' /tmp/admin.html
+          # Staging must never be indexable, while production must remain crawlable.
+          staging_html=$(curl --fail --silent --show-error -H 'Host: content-lightsteelblue-heron-04.hostingersite.com' http://127.0.0.1:8080/)
+          printf '%s' "$staging_html" | grep -q 'content="noindex,nofollow,noarchive"'
+          production_html=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/)
+          printf '%s' "$production_html" | grep -q 'content="index,follow,max-image-preview:large"'
+          staging_robots=$(curl --fail --silent --show-error -H 'Host: content-lightsteelblue-heron-04.hostingersite.com' http://127.0.0.1:8080/robots.php)
+          printf '%s' "$staging_robots" | grep -q 'Disallow: /'
+          production_robots=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/robots.php)
+          printf '%s' "$production_robots" | grep -q 'Sitemap: https://nityanand.dev/sitemap.xml'
+          grep -q 'RewriteRule \^robots\\\\.txt\\\$ robots.php' .htaccess
           echo 'PHP smoke tests passed.'
       - name: Upload server log on failure
         if: failure()

@@ -71,7 +71,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'&&$path==='contact'){
  if($n===''||!filter_var($em,FILTER_VALIDATE_EMAIL)||$msg===''){http_response_code(422);exit('Please enter a valid name, email and project description.');}
  $leads=readj(LEADS);$leads[]=['id'=>bin2hex(random_bytes(8)),'created'=>gmdate('c'),'name'=>mb_substr($n,0,100),'email'=>mb_substr($em,0,190),'phone'=>mb_substr($ph,0,30),'service'=>mb_substr($sv,0,100),'message'=>mb_substr($msg,0,5000)];if(!writej(LEADS,$leads)){http_response_code(500);exit('Could not save your enquiry. Please contact me on WhatsApp.');}header('Location:/thank-you',true,303);exit;
 }
-$robots = ($path === '' || $meta !== null || $project !== null) ? 'index,follow,max-image-preview:large' : 'noindex,follow';
+$requestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+$isStagingHost = $requestHost === 'hostingersite.com' || str_ends_with($requestHost, '.hostingersite.com');
+$robots = $isStagingHost ? 'noindex,nofollow,noarchive' : (($path === '' || $meta !== null || $project !== null) ? 'index,follow,max-image-preview:large' : 'noindex,follow');
 head($title,$desc,$canonical,$person,$robots);
 $routeRendered = false;
 if($project){ $routeRendered = true;?><section class="pagehero"><p class="eyebrow">Selected work / <?=h($project[3])?> <?=h($project[6])?></p><h1><?=h($project[0])?></h1><p class="lead"><?=h($project[4])?></p><?php if($project[2]) { ?><a class="button dark" href="<?=h($project[2])?>" target="_blank" rel="noopener">Visit project ↗</a><?php } ?></section><section class="section columns"><div><h2>Project overview</h2><p><?=h($project[4])?></p></div><aside class="panel"><small>Type</small><b><?=h($project[3])?></b><small>Technology</small><b><?=h($project[5])?></b><small>Year</small><b><?=h($project[6]?:'Not specified')?></b><a href="/portfolio">← All projects</a></aside></section>

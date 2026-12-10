@@ -4,3 +4,11 @@
 - 2026-12-10 (existing): Whole public site lives in one index.php; content (projects, services, meta, landing pages) is PHP arrays in that file.
 - 2026-12-10 (existing): GitHub main is source of truth; don't make edits only in Hostinger File Manager.
 - 2026-12-10 (existing): Staging (*.hostingersite.com) gets noindex header + disallow-all robots.
+
+## 2026-12-10 - Proposed revamp plan (10-agent review, awaiting user go-ahead)
+- Brand: strict B&W (remove red #b44737 + green accents), only portrait in colour; serif display + Inter self-hosted.
+- SEO split: nityanand.dev = person intent ("freelance web developer Lucknow", his name); 2ndcode.com = company/agency intent. Cross-link founder <-> company, no copied pages.
+- GBP: one profile only (2nd Code); nityanand.dev not a separate GBP.
+- Leads: move from JSON to existing MySQL (PDO, creds outside webroot, JSON fallback), pipeline + notes + follow-up + CSV + alerts.
+- Content: /insights blog (12 posts, Lucknow cost/hiring topics), case studies with role/screenshots/quotes.
+- Known issues found: hero .lead box bug (admin CSS clash), soft 404 (status set after output), no cache/gzip, portrait upscaled (jpg 280x350 shown at 360x450), session_start on every page, Inter never loaded, small text/low contrast, no focus styles.

@@ -9,12 +9,14 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
   - ~36–40: `$services` array (4 services)
   - ~41–60: routing `$path`, `$pages`, `$metaMap` (title + meta description per route), `$person` JSON-LD
   - 62 `projectCard()`, 66 `head()` (meta/OG/schema/header nav), 67 `foot()` (footer, WhatsApp/phone/email, mobile bar)
+  - ~68: POST /contact → `lib/leads.php` `nd_handle_enquiry()`
+  - ~107: contact page + enquiry form (same fields as 2ndcode.com form; options from ND_* constants)
   - ~100–106: `/work/{slug}` project case-study page (`$case` data at ~102)
   - ~107–115: page bodies via `if(!$routeRendered && $path==='...')` — home, about, services, portfolio, agencies, contact, privacy, pricing, thank-you
   - ~116–228: SEO landing pages (`$servicePages`): web-developer-lucknow, website-development, web-app-development, android-app-development, custom-software-development (title, intro, FAQs)
   - ~230: 404 fallback
 - `bootstrap.php` → shared helpers + storage constants (STORE, LEADS, AUTH, SETUP_TOKEN_FILE); used by submit.php and admin
-- `submit.php` → contact form POST handler (CSRF, honeypot `website`, validation) → saves to leads.json → redirect /thank-you
+- `submit.php` → legacy endpoint; just calls `nd_handle_enquiry()` (same as /contact)
 - `robots.php` → host-aware robots.txt (staging *.hostingersite.com = disallow all); `robots.txt` is rewritten to it
 - `.htaccess` → rewrites (/admin, /work/slug, /slug → index.php), security headers, staging noindex header
 - `sitemap.xml` → core routes + 19 project URLs (update when routes/projects change)
@@ -26,11 +28,16 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `app.js` → mobile menu toggle only
 - `founder-portrait.webp` → duplicate portrait
 
+## lib/  (blocked from web by lib/.htaccess)
+- `leads.php` → enquiry system: form options (ND_BUSINESS_TYPES/ND_TIMELINES/ND_BUDGETS), `nd_handle_enquiry()` (validate, rate limit 5/IP/hr, score hot/warm/cold), saves to leads.json + shared MySQL table `leads` (site='nityanand.dev'), `nd_leads()` for admin (DB, else JSON; syncs JSON→DB)
+- `db-config.sample.php` → template for the real config (real file only on server: private folder `db-config.php`)
+
 ## admin/
-- `index.php` → leads admin: first-time setup with one-time token, login, view leads (session 2h)
+- `index.php` → leads admin: first-time setup with one-time token, login, lead inbox from `nd_leads()` (score tag, WhatsApp link, DB status), change login (session 2h)
 
 ## Storage (not in repo)
-- `../nityanand-private/` (fallback `storage/`): leads.json, admin.json (password hash), admin-setup-token.txt, php-errors.log
+- `../nityanand-private/` (fallback `storage/`): db-config.php (DB creds), leads.json (backup), admin.json (password hash), admin-setup-token.txt, rate_*.txt, db-schema-v1 flag, php-errors.log
+- MySQL `u750810714_2ndcode`, table `leads` → shared with 2ndcode.com (its admin + WhatsApp cron `wa-notifier/tick.php` read it)
 - `storage/.htaccess`, `error-logs/.htaccess` → deny direct access
 
 - `docs/.htaccess` → blocks public access to docs/ (project notes)

@@ -12,3 +12,7 @@
 - Leads: move from JSON to existing MySQL (PDO, creds outside webroot, JSON fallback), pipeline + notes + follow-up + CSV + alerts.
 - Content: /insights blog (12 posts, Lucknow cost/hiring topics), case studies with role/screenshots/quotes.
 - Known issues found: hero .lead box bug (admin CSS clash), soft 404 (status set after output), no cache/gzip, portrait upscaled (jpg 280x350 shown at 360x450), session_start on every page, Inter never loaded, small text/low contrast, no focus styles.
+
+- 2026-12-10: Enquiries go DIRECTLY into shared DB u750810714_2ndcode table `leads` (same schema as 2ndcode includes/leads-schema.sql), site='nityanand.dev' — not via 2ndcode.com/lead HTTP endpoint — user asked for direct DB connect. JSON file kept as backup.
+- 2026-12-10: Phone required, email optional (Lucknow clients use WhatsApp). Lead score rule copied from 2ndcode lead.php.
+- 2026-12-10: PHP timezone Asia/Kolkata in lib/leads.php so created_at matches 2ndcode admin.

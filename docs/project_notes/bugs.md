@@ -1,3 +1,6 @@
 # Bugs (Issue / Cause / Fix)
 
-_None logged yet._
+### 2026-12-10 - Box around hero intro text on every page
+- Issue: hero `.lead` paragraph showed a border/padding box.
+- Cause: admin CSS rule `.lead{border…}` used the same class name as the hero intro.
+- Fix: admin rules scoped to `.adminbox .lead` in assets/style.css.

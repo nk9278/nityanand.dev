@@ -1,2 +1,5 @@
 <?php
-require __DIR__.'/bootstrap.php';if($_SERVER['REQUEST_METHOD']!=='POST'||!validcsrf()){http_response_code(400);exit('Invalid request.');}if(!empty($_POST['website'])){header('Location:/thank-you');exit;}$n=trim((string)($_POST['name']??''));$em=trim((string)($_POST['email']??''));$ph=trim((string)($_POST['phone']??''));$sv=trim((string)($_POST['service']??''));$msg=trim((string)($_POST['message']??''));if($n===''||!filter_var($em,FILTER_VALIDATE_EMAIL)||$msg===''){http_response_code(422);exit('Please enter a valid name, email and project description.');}$leads=readj(LEADS);$leads[]=['id'=>bin2hex(random_bytes(8)),'created'=>gmdate('c'),'name'=>mb_substr($n,0,100),'email'=>mb_substr($em,0,190),'phone'=>mb_substr($ph,0,30),'service'=>mb_substr($sv,0,100),'message'=>mb_substr($msg,0,5000)];if(!writej(LEADS,$leads)){http_response_code(500);exit('Could not save your enquiry. Contact me on WhatsApp.');}header('Location:/thank-you',true,303);exit;
+// Legacy endpoint: same handling as the /contact form (lib/leads.php).
+require __DIR__.'/bootstrap.php';
+require __DIR__.'/lib/leads.php';
+nd_handle_enquiry();

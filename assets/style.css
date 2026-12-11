@@ -98,3 +98,18 @@ h2{font-size:clamp(36px,4.3vw,58px);margin:0 0 24px}
 @media(max-width:800px){.hero .portrait{max-width:330px}}
 @media(max-width:560px){.svc,.steps{grid-template-columns:1fr}.strip{flex-direction:column;gap:10px}.hero .stats b{font-size:24px}}
 .form input,.form select,.form textarea{font-weight:400}
+/* 2026-12-11: blog + Lucknow area pages (same B&W style) */
+.postlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 4vw;margin:36px 0 30px}
+.postlist article{border-top:1px solid var(--ink);padding-top:20px}
+.postlist small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.postlist h3{font-size:21px;line-height:1.3;margin:10px 0}.postlist h3 a:hover{text-decoration:underline}
+.postlist p{color:#4a4a4a;font-size:15px}
+.byline{color:var(--muted);font-size:14px;margin:0}.byline a{text-decoration:underline}
+.post h2{font-size:28px}.post h3{margin-top:24px}.post ul,.post ol{padding-left:22px}.post li{margin:6px 0}
+.post code{background:var(--soft);padding:1px 5px;font-size:14px}
+.related{margin-top:50px;border-top:1px solid var(--line);padding-top:10px}.related h2{font-size:22px!important}
+.glance{width:100%;max-width:900px;border-collapse:collapse;margin-top:10px}
+.glance th,.glance td{text-align:left;vertical-align:top;padding:16px 0;border-top:1px solid var(--line)}
+.glance th{width:220px;padding-right:24px;font-size:14px}.glance td{color:#4a4a4a}
+@media(max-width:1000px){.postlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.postlist{grid-template-columns:1fr}.glance th{width:auto;display:block;padding-bottom:0;border:0}.glance td{display:block;padding-top:4px}}

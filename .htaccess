@@ -4,12 +4,21 @@ DirectoryIndex index.php
 RewriteEngine On
 # Serve host-aware robots rules (the staging and production hostnames differ).
 RewriteRule ^robots\.txt$ robots.php [END]
+# Private folders: never served
+RewriteRule ^(content|lib|tools|docs)(/|$) - [F,L]
+# www -> bare domain (production only)
+RewriteCond %{HTTP_HOST} ^www\.nityanand\.dev$ [NC]
+RewriteRule ^(.*)$ https://nityanand.dev/$1 [R=301,L]
+# Remove trailing slash from page URLs (not from real folders such as /admin/)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 # Send the admin URL directly to its isolated controller before directory checks.
 RewriteRule ^admin/?$ admin/index.php [END]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 RewriteRule ^work/([a-z0-9-]+)/?$ index.php [L,QSA]
+RewriteRule ^(blog|lucknow)/([a-z0-9-]+)/?$ index.php [L,QSA]
 RewriteRule ^([a-z0-9-]+)/?$ index.php [L,QSA]
 </IfModule>
 <IfModule mod_setenvif.c>

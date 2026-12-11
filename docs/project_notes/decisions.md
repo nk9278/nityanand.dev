@@ -20,3 +20,6 @@
 - 2026-12-11: Home H1 targets "freelance web & app developer in Lucknow" (person intent; company terms stay with 2ndcode.com).
 - 2026-12-11: No testimonials section until real client quotes are provided (no made-up reviews).
 - 2026-12-11: User prefers the original bold sans-serif headings — don't use a serif/classic display font.
+- 2026-12-11: Blog/area topics on nityanand.dev are person/experience-led and must not target the same keywords as 2ndcode.com posts (cost guides, how-to-choose, industry guides, 2nd Code's area list).
+- 2026-12-11: Area pages live at /lucknow/{area}; hub = /web-developer-lucknow. Max ~30 area pages, each with unique angle (doorway-page risk).
+- 2026-12-11: No HTTP→HTTPS rewrite in .htaccess (loop risk behind Hostinger proxy) — use hPanel "Force HTTPS" instead. www→bare is done in .htaccess.

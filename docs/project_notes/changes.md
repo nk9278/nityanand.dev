@@ -1,5 +1,10 @@
 # Changes (newest first)
 
+### 2026-12-11 - Lucknow SEO build: blog, area pages, NAP, schema, 404 fix
+- Files: index.php, content/blog.php (new), content/areas.php (new), tools/build-sitemap.php (new), sitemap.xml (49 URLs + lastmod), .htaccess, assets/style.css
+- What: NAP everywhere = "LGF, Narayan Tower, Kanpur Road, Krishna Nagar, Lucknow, Uttar Pradesh, India - 226023", +91 9026045054, admin@2ndcode.com (footer, contact, schema). Home title now has "in Lucknow"; Lucknow page retitled as hub with areas list. Schema: Person + ProfessionalService graph (phone, full address, knowsAbout, GitHub/Fiverr sameAs), BreadcrumbList (work/blog/area), BlogPosting, Service per area, og:image size. Nav + footer Blog link; home "From the blog". .htaccess: www→bare 301, trailing-slash 301, blog/lucknow routes, block content/lib/tools/docs.
+- Next / pending: user to add site in Google Search Console + Bing Webmaster and submit sitemap; check robots.txt opens live; enable Force HTTPS in hPanel; real testimonials; higher-res photo.
+
 ### 2026-12-11 - Headings back to the original bold font
 - Files: assets/style.css, index.php (css version, font preload), assets/fonts (serif removed)
 - What: User preferred the earlier bold sans headings; removed Instrument Serif, restored old h1/h2/logo style (now real Inter).

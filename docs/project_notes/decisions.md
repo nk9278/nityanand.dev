@@ -16,3 +16,6 @@
 - 2026-12-10: Enquiries go DIRECTLY into shared DB u750810714_2ndcode table `leads` (same schema as 2ndcode includes/leads-schema.sql), site='nityanand.dev' — not via 2ndcode.com/lead HTTP endpoint — user asked for direct DB connect. JSON file kept as backup.
 - 2026-12-10: Phone required, email optional (Lucknow clients use WhatsApp). Lead score rule copied from 2ndcode lead.php.
 - 2026-12-10: PHP timezone Asia/Kolkata in lib/leads.php so created_at matches 2ndcode admin.
+- 2026-12-11: Short form (name, phone*, need, message optional), consent sent as hidden field with notice text — same as 2ndcode.com home form.
+- 2026-12-11: Home H1 targets "freelance web & app developer in Lucknow" (person intent; company terms stay with 2ndcode.com).
+- 2026-12-11: No testimonials section until real client quotes are provided (no made-up reviews).

@@ -183,8 +183,8 @@ function nd_handle_enquiry(): void {
         'consent'  => !empty($_POST['consent']) ? 'yes' : 'no',
         'ip'       => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
     ];
-    if ($lead['name'] === '' || $lead['phone'] === '' || $lead['message'] === '' || $lead['consent'] !== 'yes') {
-        http_response_code(422); exit('Please enter your name, a valid phone / WhatsApp number, project details and tick the consent box.');
+    if ($lead['name'] === '' || $lead['phone'] === '' || $lead['consent'] !== 'yes') {
+        http_response_code(422); exit('Please enter your name and a valid 10-digit phone / WhatsApp number.');
     }
     if (!nd_rate_ok($lead['ip'])) { http_response_code(429); exit('Too many enquiries from your connection. Please WhatsApp me on +91 9026045054.'); }
 

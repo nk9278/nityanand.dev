@@ -8,10 +8,11 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
   - ~16–35: `$projects` array — 19 portfolio entries [name, slug, url, type, summary, tech, year]
   - ~36–40: `$services` array (4 services)
   - ~41–60: routing `$path`, `$pages`, `$metaMap` (title + meta description per route), `$person` JSON-LD
-  - 62 `projectCard()`, 66 `head()` (meta/OG/schema/header nav), 67 `foot()` (footer, WhatsApp/phone/email, mobile bar)
+  - 62 `projectCard()`, ~63 `enquiryForm($dark)` (short form: name, phone, need, message; used on home + contact), `head()` (meta/OG/schema/fonts preload/skip link/nav: Work·Services·About·Contact·WhatsApp), `foot()` (footer, WhatsApp/phone/email, mobile bar)
   - ~68: POST /contact → `lib/leads.php` `nd_handle_enquiry()`
   - ~107: contact page + enquiry form (same fields as 2ndcode.com form; options from ND_* constants)
   - ~100–106: `/work/{slug}` project case-study page (`$case` data at ~102)
+  - ~102: HOME — black hero + colour portrait, trust strip, 4 numbered services, 6 projects, 4-step process, FAQ ($homeFaq + FAQPage JSON-LD), dark CTA with form
   - ~107–115: page bodies via `if(!$routeRendered && $path==='...')` — home, about, services, portfolio, agencies, contact, privacy, pricing, thank-you
   - ~116–228: SEO landing pages (`$servicePages`): web-developer-lucknow, website-development, web-app-development, android-app-development, custom-software-development (title, intro, FAQs)
   - ~230: 404 fallback
@@ -20,12 +21,13 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `robots.php` → host-aware robots.txt (staging *.hostingersite.com = disallow all); `robots.txt` is rewritten to it
 - `.htaccess` → rewrites (/admin, /work/slug, /slug → index.php), security headers, staging noindex header
 - `sitemap.xml` → core routes + 19 project URLs (update when routes/projects change)
-- `founder-portrait.jpg` / `.webp`, `favicon.svg`, `site.webmanifest` → assets (portrait must stay JPEG at root, CI checks it)
+- `founder-portrait.jpg` (REAL photo, 280x350) / `.webp` (blank grey placeholder — don't use), `favicon.svg`, `site.webmanifest` → assets (portrait must stay JPEG at root, CI checks it)
 - `README.md`, `DEPLOYMENT.md`, `SEO-IMPLEMENTATION.md` → docs
 
 ## assets/
-- `style.css` → all styles (black & white editorial)
-- `app.js` → mobile menu toggle only
+- `style.css` → all styles (strict B&W; serif headings Instrument Serif + Inter body; 2026-12-11 refresh block at the end)
+- `fonts/` → self-hosted woff2 (Inter variable, Instrument Serif normal/italic) + licences
+- `app.js` → mobile menu toggle (closes on link tap / Escape)
 - `founder-portrait.webp` → duplicate portrait
 
 ## lib/  (blocked from web by lib/.htaccess)

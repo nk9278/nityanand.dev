@@ -41,3 +41,5 @@
 - Leads: own MySQL user with INSERT-only rights on `leads` is OPTIONAL (../nityanand-private/db-config.php). If it does not exist, the site falls back automatically to 2ndcode.com's server config (domains/2ndcode.com/public_html/storage/db-config.php, only db_* keys read) — restored 2026-12-11 by owner's instruction so enquiries always reach the main 2nd Code DB + WhatsApp alert. This site never creates/alters the table.
 - Blog: developer journal, code-level, first person. Don't invent first-hand details — drafts stay hidden until Nityanand supplies them.
 - Deploy only via git push to GitHub (Hostinger auto-deploy), never via hPanel/browser.
+
+- 2026-12-11 (owner): footer Connect column has ONE link "My company: 2nd Code ↗" → https://2ndcode.com/ (owner's request; overrides the no-footer-link rule for this single link only).

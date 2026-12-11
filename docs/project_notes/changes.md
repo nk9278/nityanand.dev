@@ -1,5 +1,9 @@
 # Changes (newest first)
 
+### 2026-12-11 - Headings back to the original bold font
+- Files: assets/style.css, index.php (css version, font preload), assets/fonts (serif removed)
+- What: User preferred the earlier bold sans headings; removed Instrument Serif, restored old h1/h2/logo style (now real Inter).
+
 ### 2026-12-11 - Short enquiry form + home page B&W refresh
 - Files: index.php (enquiryForm(), head/foot, home section, contact form), lib/leads.php (message optional), assets/style.css, assets/app.js, assets/fonts/*, .htaccess (gzip + cache)
 - What: Form cut to name, phone, need, message (like 2ndcode.com home form). Home: black hero with colour photo, H1 "Freelance web & app developer in Lucknow", trust strip, numbered services, process steps, FAQ + FAQPage schema, CTA with form. Removed red/green accents, self-hosted fonts, larger text/contrast, focus styles, skip link, bigger mobile tap targets, safe-area bottom bar, nav WhatsApp CTA, agencies/pricing moved to footer.

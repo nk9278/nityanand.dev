@@ -19,3 +19,4 @@
 - 2026-12-11: Short form (name, phone*, need, message optional), consent sent as hidden field with notice text — same as 2ndcode.com home form.
 - 2026-12-11: Home H1 targets "freelance web & app developer in Lucknow" (person intent; company terms stay with 2ndcode.com).
 - 2026-12-11: No testimonials section until real client quotes are provided (no made-up reviews).
+- 2026-12-11: User prefers the original bold sans-serif headings — don't use a serif/classic display font.

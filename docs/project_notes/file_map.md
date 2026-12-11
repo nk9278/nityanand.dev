@@ -25,8 +25,8 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `README.md`, `DEPLOYMENT.md`, `SEO-IMPLEMENTATION.md` → docs
 
 ## assets/
-- `style.css` → all styles (strict B&W; serif headings Instrument Serif + Inter body; 2026-12-11 refresh block at the end)
-- `fonts/` → self-hosted woff2 (Inter variable, Instrument Serif normal/italic) + licences
+- `style.css` → all styles (strict B&W; Inter only, bold headings like the original — user preferred it over the serif; 2026-12-11 refresh block at the end)
+- `fonts/` → self-hosted Inter variable woff2 + licence
 - `app.js` → mobile menu toggle (closes on link tap / Escape)
 - `founder-portrait.webp` → duplicate portrait
 

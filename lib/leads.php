@@ -74,9 +74,11 @@ function nd_form_fail(string $code, int $status): void {
 
 /** Where the DB login is looked for, in order. No password is ever stored in Git. */
 function nd_db_config_paths(): array {
-    // Only this site's own login: a MySQL user with INSERT-only rights on `leads` (see lib/db-config.sample.php).
-    // No fallback to 2ndcode.com's full-rights config.
-    return [STORE . '/db-config.php'];
+    $domains = dirname(__DIR__, 3);   // Hostinger: /home/<user>/domains/nityanand.dev/public_html/lib → /home/<user>/domains
+    return [
+        STORE . '/db-config.php',                                        // 1. optional: this site's own INSERT-only user (lib/db-config.sample.php)
+        $domains . '/2ndcode.com/public_html/storage/db-config.php',      // 2. fallback (restored from 922ae71): 2ndcode.com's server config, same Hostinger account and DB
+    ];
 }
 
 function nd_db_config(): array {

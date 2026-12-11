@@ -1,5 +1,11 @@
 # Changes (newest first)
 
+### 2026-12-11 - Restored 2ndcode.com DB config fallback (enquiries must reach main DB now)
+- Files: lib/leads.php (nd_db_config_paths), docs/project_notes/*
+- What: Brought back the exact lookup from commit 922ae71: 1) ../nityanand-private/db-config.php (optional own INSERT-only user), 2) ../../2ndcode.com/public_html/storage/db-config.php. No credentials in Git.
+- Tested with MariaDB in a Hostinger-like folder layout: form → leads row site='nityanand.dev', source 'nityanand.dev/contact' via the 2ndcode config; with an own INSERT-only user present it takes priority and inserts too.
+- Pending: Hostinger shows last deployment b4e6444 — commits ea86507+ not deployed yet (check hPanel → Git → All deployments for a failed entry).
+
 ### 2026-12-11 - Repositioned as personal brand (master prompt): nityanand.dev = name + developer skills, 2ndcode.com = all local/service/price keywords
 - Files: index.php, content/blog.php, content/areas.php (deleted), lib/leads.php, lib/db-config.sample.php, assets/app.js, assets/style.css, .htaccess, tools/build-sitemap.php, sitemap.xml, og-image.jpg, tests/form-token.php, tests/crawl.sh (new), CI workflow, README.md, assets/founder-portrait.webp (deleted, unused)
 - Removed + 301 to 2ndcode.com: /pricing, /services, /web-developer-lucknow, /website-development, /web-app-development, /custom-software-development, /android-app-development, /agencies, /lucknow/* (6 area pages), blog posts website-visitors-but-no-enquiries and white-label-developer-for-agencies.
@@ -8,7 +14,7 @@
 - Blog = developer journal: 4 posts re-slugged/retitled (old slugs 301), scheduled publish without cron (future 'date' hidden; 'draft' => true hidden) also applied in sitemap builder and related links. New: auto-deploy-php-github-hostinger (2026-12-15), scheduled-publish-blog-plain-php (2026-12-18); 6 drafts (Angel One SmartAPI, Flutter WebView rejection, WebView speed, Flutter↔PHP token login, stock catalogue app, Play Store checklist) need Nityanand's first-hand details. Author box on posts.
 - Leads: only this site's own DB login (no 2ndcode.com config fallback), no CREATE TABLE (INSERT-only user), source = "nityanand.dev/<page>", Indian-mobile validation (nd_clean_phone), no blocking phone pattern, typed values restored after an error (sessionStorage), error focused + aria-invalid.
 - Tech: force HTTPS rule for nityanand.dev (proxy-safe), text/javascript caching, CI: /pricing must 301 + tests/crawl.sh fails on any broken internal link. Lighthouse local: 99–100 on all four categories.
-- Pending (owner): create MySQL user with INSERT-only on leads and put its login in ../nityanand-private/db-config.php — UNTIL THEN leads are saved only in leads.json and the 2nd Code WhatsApp alert will NOT fire. SSL before DNS; GSC + Bing + sitemap; Play Store links for the apps; fill the 6 draft posts; project screenshots; 2ndcode.com/about link back.
+- Pending (owner, optional): own INSERT-only MySQL user in ../nityanand-private/db-config.php. (Superseded: fallback to 2ndcode.com config restored, so leads reach the main DB without it.) SSL before DNS; GSC + Bing + sitemap; Play Store links for the apps; fill the 6 draft posts; project screenshots; 2ndcode.com/about link back.
 
 ### 2026-12-11 - SEO + conversion pass after 12-agent debate review (target: Lighthouse 90+ everywhere)
 - Files: index.php, lib/leads.php, assets/style.css, assets/app.js, .htaccess, tools/build-sitemap.php, sitemap.xml, og-image.jpg (new), tests/form-token.php (new), CI workflow

@@ -38,6 +38,6 @@
 - No street address / maps / LocalBusiness here. City only "Lucknow, India". Phone, email, WhatsApp allowed.
 - One contextual 2ndcode.com link (home hero, About text); app project pages may link https://2ndcode.com/services/app-development. No sitewide footer cross-links, no copied 2ndcode text, no link exchanges.
 - Case pages tell the build story; 2ndcode.com tells the business story. Never copy text between them.
-- Leads: own MySQL user with INSERT-only rights on `leads`; no fallback to 2ndcode.com's config; this site never creates/alters the table.
+- Leads: own MySQL user with INSERT-only rights on `leads` is OPTIONAL (../nityanand-private/db-config.php). If it does not exist, the site falls back automatically to 2ndcode.com's server config (domains/2ndcode.com/public_html/storage/db-config.php, only db_* keys read) — restored 2026-12-11 by owner's instruction so enquiries always reach the main 2nd Code DB + WhatsApp alert. This site never creates/alters the table.
 - Blog: developer journal, code-level, first person. Don't invent first-hand details — drafts stay hidden until Nityanand supplies them.
 - Deploy only via git push to GitHub (Hostinger auto-deploy), never via hPanel/browser.

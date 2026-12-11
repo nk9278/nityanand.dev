@@ -61,6 +61,9 @@ jobs:
           printf '%s' "$staging_robots" | grep -q 'Disallow: /'
           production_robots=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/robots.php)
           printf '%s' "$production_robots" | grep -q 'Sitemap: https://nityanand.dev/sitemap.xml'
+          for bot in Googlebot Bingbot OAI-SearchBot Claude-SearchBot Claude-User PerplexityBot; do printf '%s' "$production_robots" | grep -qx "User-agent: $bot"; done
+          ! printf '%s' "$production_robots" | grep -Eq 'User-agent: (GPTBot|ClaudeBot|Google-Extended|Applebot-Extended)$'
+          printf '%s' "$production_robots" | grep -qx 'Disallow: /admin'
           grep -Fq 'RewriteRule ^robots\.txt$ robots.php' .htaccess
           # Pages moved to 2ndcode.com must redirect, never 200.
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/pricing)" = "301"

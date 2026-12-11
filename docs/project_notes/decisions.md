@@ -48,3 +48,8 @@
 - Owner asked for a full "For agencies" section here: /white-label page (phone, WhatsApp, email, enquiry form) plus agency blog posts, incl. a Lucknow angle.
 - This replaces the earlier rule that white-label/agencies is a 2ndcode.com-only topic. /agencies and /white-label-developer now 301 to /white-label.
 - Still no street address, prices or invented clients/results on this site; billing is described as GST invoices via 2nd Code.
+
+### 2026-12-11 - robots.txt: search and user-triggered AI crawlers only
+- Named (shared group, so all keep the private-path Disallows): *, Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Applebot, CCBot (CCBot listed by the owner).
+- Removed from the named list until the owner explicitly approves: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended (training crawlers). They are not blocked; they still fall under "User-agent: *".
+- Static robots.txt is only a fallback copy of the production output; robots.php (via .htaccess rewrite) is what is served.

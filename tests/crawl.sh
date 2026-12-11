@@ -3,7 +3,7 @@
 # Usage: tests/crawl.sh http://127.0.0.1:8080
 set -euo pipefail
 base=${1:-http://127.0.0.1:8080}
-urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's#<loc>https://nityanand.dev##')
+urls=$(curl -s "$base/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's#<loc>https://nityanand.dev##')
 links=$( { echo "$urls"; for u in $urls; do curl -s "$base$u" | grep -o 'href="/[^"#?]*' | cut -c7-; done; } | sort -u)
 bad=0
 for l in $links; do

@@ -21,7 +21,7 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `submit.php` → legacy endpoint; just calls `nd_handle_enquiry()` (same as /contact)
 - `robots.php` → host-aware robots.txt (staging *.hostingersite.com = disallow all); `robots.txt` is rewritten to it
 - `.htaccess` → rewrites (/admin, /work/slug, /slug → index.php), security headers, staging noindex header
-- `sitemap.xml` → core routes + 19 project URLs (update when routes/projects change)
+- `sitemap.php` → serves /sitemap.xml and /sitemap-all.xml dynamically (metaMap pages, projects, published posts)
 - `founder-portrait.jpg` + `.webp` (real photo, 720x900; home uses <picture> webp + jpg fallback with ?v=2 — bump ?v when replacing), `favicon.svg`, `site.webmanifest` → assets (portrait must stay JPEG at root, CI checks it)
 - `README.md`, `DEPLOYMENT.md`, `SEO-IMPLEMENTATION.md` → docs
 
@@ -35,7 +35,6 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `blog.php` → 10 first-person posts: slug => title, desc, date, tag, related, body (HTML). Topics must NOT overlap 2ndcode.com blog (no cost guides / how-to-choose posts).
 
 ## tools/  (blocked from web)
-- `build-sitemap.php` → regenerates sitemap.xml (with lastmod) from metaMap, projects, blog, areas. RUN after adding pages: `php tools/build-sitemap.php`
 
 ## lib/  (blocked from web by lib/.htaccess)
 - `leads.php` → enquiry system: form options (ND_BUSINESS_TYPES/ND_TIMELINES/ND_BUDGETS), `nd_handle_enquiry()` (validate, rate limit 5/IP/hr, score hot/warm/cold), saves to leads.json + shared MySQL table `leads` (site='nityanand.dev'), `nd_leads()` for admin (DB, else JSON; syncs JSON→DB). DB login lookup order (`nd_db_config_paths()`): 1) private `db-config.php`, 2) 2ndcode.com's `domains/2ndcode.com/public_html/storage/db-config.php` on the same Hostinger account. `nd_db_status()` shows the reason in admin.
@@ -65,6 +64,6 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 
 ## 2026-12-11 audit implementation
 - `includes/indexnow.php` indexnow_ping(); `tools/indexnow-cli.php` (CLI only); key file `954baa53559795e8a8588ef02cd0a08d.txt` in root; `llms.txt` in root.
-- `tools/build-sitemap.php` writes sitemap.xml and sitemap-all.xml (run after adding pages/posts).
+- Sitemaps update themselves via sitemap.php; nothing to run after adding pages/posts.
 - `docs/README-INDEXING.txt` → Search Console / Bing / IndexNow steps for the owner.
 - index.php consts: GA4_ID, GSC_VERIFY, JF (JSON flags). `$workMeta` = case page title/description. `$caseResults`/`$caseShots` = owner-filled slots.

@@ -43,3 +43,8 @@
 - Deploy only via git push to GitHub (Hostinger auto-deploy), never via hPanel/browser.
 
 - 2026-12-11 (owner): footer Connect column has ONE link "My company: 2nd Code ↗" → https://2ndcode.com/ (owner's request; overrides the no-footer-link rule for this single link only).
+
+### 2026-12-11 - White-label for agencies now lives on nityanand.dev (owner override)
+- Owner asked for a full "For agencies" section here: /white-label page (phone, WhatsApp, email, enquiry form) plus agency blog posts, incl. a Lucknow angle.
+- This replaces the earlier rule that white-label/agencies is a 2ndcode.com-only topic. /agencies and /white-label-developer now 301 to /white-label.
+- Still no street address, prices or invented clients/results on this site; billing is described as GST invoices via 2nd Code.

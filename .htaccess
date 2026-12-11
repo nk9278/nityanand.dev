@@ -4,6 +4,8 @@ DirectoryIndex index.php
 RewriteEngine On
 # Serve host-aware robots rules (the staging and production hostnames differ).
 RewriteRule ^robots\.txt$ robots.php [END]
+# Sitemaps are generated from the routes and published posts, so new pages appear automatically.
+RewriteRule ^sitemap(-all)?\.xml$ sitemap.php [END]
 # Private folders: never served
 RewriteRule ^(content|lib|tools|docs|includes|tests)(/|$) - [F,L]
 # Internal files: never served directly

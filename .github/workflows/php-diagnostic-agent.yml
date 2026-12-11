@@ -30,7 +30,7 @@ jobs:
       - name: Check deployment files, portrait and removed unsafe code
         run: |
           set -euo pipefail
-          for file in index.php bootstrap.php admin/index.php submit.php robots.php .htaccess assets/style.css assets/app.js sitemap.xml founder-portrait.jpg; do test -s "$file"; done
+          for file in index.php bootstrap.php admin/index.php submit.php robots.php .htaccess assets/style.css assets/app.js sitemap.php founder-portrait.jpg; do test -s "$file"; done
           file --mime-type founder-portrait.jpg | grep -q 'image/jpeg'
           ! grep -R "ee23b0c7f4e0ca6191b154457964019573f3dfe8ed14471f" --include='*.php' .
           ! grep -R "<iframe" --include='*.php' .
@@ -67,7 +67,8 @@ jobs:
           # Every internal link on every sitemap page must resolve.
           bash tests/crawl.sh http://127.0.0.1:8080
           # Both sitemaps list the same URLs; IndexNow key and llms.txt are served as plain text.
-          diff <(grep -o '<loc>[^<]*' sitemap.xml) <(grep -o '<loc>[^<]*' sitemap-all.xml)
+          diff <(curl -s http://127.0.0.1:8080/sitemap.xml | grep -o '<loc>[^<]*') <(curl -s http://127.0.0.1:8080/sitemap-all.xml | grep -o '<loc>[^<]*')
+          test "$(curl -s http://127.0.0.1:8080/sitemap.xml | grep -c '<loc>')" -gt 30
           for f in llms.txt $(ls | grep -E '^[0-9a-f]{32}\.txt$'); do test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/$f)" = "200"; done
           echo 'PHP smoke tests passed.'
       - name: Upload server log on failure

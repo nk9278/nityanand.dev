@@ -5,6 +5,7 @@
 ## Key pages
 - [About Nityanand](https://nityanand.dev/about): background, stack, projects he built, education
 - [Portfolio](https://nityanand.dev/portfolio): websites and apps he built, with build notes
+- [White-label development for agencies](https://nityanand.dev/white-label): websites, apps and software built behind an agency's brand, under NDA
 - [Developer journal](https://nityanand.dev/blog): code-level notes on PHP, MySQL, APIs and Flutter
 - [Contact](https://nityanand.dev/contact): phone/WhatsApp +91 9026045054, email admin@2ndcode.com
 

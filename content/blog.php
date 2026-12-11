@@ -8,6 +8,95 @@
  */
 return [
 
+'white-label-developer-for-agencies' => [
+'seo_title' => 'How I Work as a White-Label Developer for Agencies',
+'title' => 'How I Work as a White-Label Developer for Agencies',
+'desc' => 'How agencies work with me as a white-label web and app developer: briefs, staging links, NDA, code in your repository and billing through 2nd Code.',
+'date' => '2026-12-11', 'tag' => 'Agencies',
+'related' => [['/white-label','White-label development for agencies'],['/blog/white-label-development-agencies-lucknow','White-label development for agencies in Lucknow'],['/blog/white-label-project-handover-agencies','How I hand over white-label projects']],
+'body' => <<<'HTML'
+<p>A large share of my work comes through agencies: marketing agencies, designers and consultants who sell websites and apps to their clients but do not have an in-house developer. This is how working with me as a white-label developer usually goes.</p>
+<h2>You own the client relationship</h2>
+<p>I work behind your brand. I do not contact your client unless you ask me to, and the project is delivered under your name. Confidentiality is part of the agreement, and I sign an NDA when you need one.</p>
+<h2>A clear brief per project</h2>
+<p>I ask for the scope, design files or references, content, deadline and who approves the work. If the brief has gaps, I list my questions before I start, not halfway through the build.</p>
+<h2>Staging links and regular updates</h2>
+<p>You get a staging link early and updates at agreed points, so you can show progress to your client. Changes are tracked in one list, so nothing gets lost in chat messages.</p>
+<h2>Code and accounts in the client's name</h2>
+<p>Hosting, domain and app store accounts stay with the end client or the agency, never with me. Code is kept in a repository you can access, and it deploys from there.</p>
+<h2>What I take on</h2>
+<ul>
+<li>Business websites and online stores in core PHP and MySQL.</li>
+<li>Custom portals, CRMs and booking systems.</li>
+<li>Flutter Android apps and website-to-app projects, including Play Store submission.</li>
+<li>API integrations such as payment gateways, SMS and OTP, WhatsApp and travel APIs.</li>
+<li>Fixes and takeovers of sites built by someone else.</li>
+</ul>
+<h2>Quotes and billing</h2>
+<p>For agencies I quote per project after reading the brief, with clear milestones. Ongoing work can run monthly, and small fixes can be billed per task. Invoices go through my company, 2nd Code, which is GST-registered.</p>
+<p>If you run an agency and need a dependable developer, see <a href="/white-label">how white-label work with me is set up</a>, or call or WhatsApp me on <a href="tel:+919026045054">+91 9026045054</a>.</p>
+HTML],
+
+'white-label-development-agencies-lucknow' => [
+'seo_title' => 'White-Label Development for Agencies in Lucknow | Nityanand',
+'title' => 'White-Label Development for Agencies in Lucknow: How I Work With Local Teams',
+'desc' => 'What a Lucknow agency should expect from a white-label developer: written scope, NDA, staging links, your own repository, GST invoices, Hindi or English.',
+'date' => '2026-12-11', 'tag' => 'Agencies',
+'related' => [['/white-label','White-label development for agencies'],['/blog/white-label-developer-for-agencies','How I work as a white-label developer'],['/contact','Send me a brief']],
+'body' => <<<'HTML'
+<p>If you run a digital marketing, design or SEO agency in Lucknow, sooner or later a client asks for something your team does not build: a custom portal, a store with payments, an Android app. White-label development means a developer builds it for you, behind your brand, and you deliver it to your client as your own work. I am based in Lucknow and do this for agencies here and elsewhere.</p>
+<h2>Why being local helps</h2>
+<ul>
+<li><b>Meet when it matters.</b> A kick-off or a difficult review goes faster face to face. Most of the work still happens on calls, WhatsApp and staging links.</li>
+<li><b>Hindi or English.</b> Briefs, calls and change lists in whichever language your team is comfortable with.</li>
+<li><b>Same working hours.</b> Your client's questions get answered in the same day, in IST.</li>
+<li><b>Proper invoices.</b> Billing through my company, 2nd Code, which is GST-registered, so your accounts stay clean.</li>
+</ul>
+<h2>What to expect from a white-label partner</h2>
+<p>Whoever you hire, ask for these in writing before the first project:</p>
+<ol>
+<li><b>A written scope and quote</b> with milestones, not a number on WhatsApp.</li>
+<li><b>An NDA</b> and a clear rule that the developer does not contact your client unless you say so.</li>
+<li><b>A staging link</b> early in the project, so you can show progress.</li>
+<li><b>Code in your repository</b> and hosting, domain and app store accounts in your or your client's name.</li>
+<li><b>A handover note</b> at the end: where things live, how to deploy, what to watch.</li>
+</ol>
+<h2>Work I take on for agencies</h2>
+<p>Business websites and online stores in core PHP and MySQL, portals and CRMs, Flutter Android apps, API integrations (payments, OTP, WhatsApp, travel APIs), and takeovers of projects another developer started. You can see <a href="/portfolio">websites and apps I built</a>; several of them, like <a href="/work/vexa-flow">Vexa Flow</a> and the <a href="/work/1m1b-foundation">1M1B Foundation</a> support work, show how I handle long-running technical work.</p>
+<h2>Starting with a small first project</h2>
+<p>Most agencies start with one contained job: a fix on a client's site, a landing page with an enquiry flow, or one feature on an existing portal. It shows you how I communicate and deliver before you put a bigger client project in my hands.</p>
+<p>See <a href="/white-label">how white-label work with me is set up</a>, or call or WhatsApp me on <a href="tel:+919026045054">+91 9026045054</a> with your first brief.</p>
+HTML],
+
+'white-label-project-handover-agencies' => [
+'seo_title' => 'How I Hand Over White-Label Projects to Agencies | Nityanand',
+'title' => 'How I Hand Over White-Label Projects So the Agency Stays in Control',
+'desc' => 'The handover I give agencies at the end of a white-label project: repository, hosting and app store access, a deploy note, credentials and support terms.',
+'date' => '2026-12-11', 'tag' => 'Agencies',
+'related' => [['/white-label','White-label development for agencies'],['/blog/website-handover-checklist','Taking over a site from another developer'],['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub']],
+'body' => <<<'HTML'
+<p>A white-label project is only finished when the agency can run it without me. The worst outcome for an agency is a client site that only the freelancer can update. So every project I build behind an agency's brand ends with the same handover.</p>
+<h2>1. The repository is yours</h2>
+<p>The code lives in a Git repository owned by the agency or its client, not in my account. I push to it from the first day, so the history is there too. If I disappear tomorrow, nothing is lost.</p>
+<h2>2. Hosting, domain and app store accounts are yours</h2>
+<p>I work inside your or your client's hosting, domain registrar and Google Play Console as a user you add. At handover you remove my access, and nothing breaks.</p>
+<h2>3. A short deploy note</h2>
+<p>Every project gets a plain README in the repository that answers the questions the next developer will ask:</p>
+<pre><code># Project: client site
+Live:      https://example.com   (hosting: client account)
+Staging:   https://staging.example.com
+Deploy:    push to main → host pulls automatically
+Secrets:   private/config.php on the server only (not in Git)
+Database:  name, where backups go, how to restore
+Admin:     /admin, accounts listed in the client handover sheet
+Watch:     payment webhook URL, cron jobs, SSL renewal</code></pre>
+<h2>4. Credentials handed over safely</h2>
+<p>Passwords and API keys go to the agency in a password manager share or a separate private document, never in the repository and never in a chat group with the client.</p>
+<h2>5. Clear support terms</h2>
+<p>Bugs in what I delivered are fixed during the agreed support period. After that, changes are quoted per task or under a monthly arrangement, so both sides know where they stand.</p>
+<p>If your agency needs a developer who hands projects back cleanly, see <a href="/white-label">how white-label work with me is set up</a>, or call or WhatsApp me on <a href="tel:+919026045054">+91 9026045054</a>.</p>
+HTML],
+
 'lessons-from-250-websites-built' => [
 'seo_title' => '10 Lessons From 250+ Websites Built Since 2019 | Nityanand',
 'title' => '250+ Websites Built Since 2019: 10 Lessons From My Developer Journal',
@@ -319,7 +408,8 @@ HTML],
 $post = str_starts_with($path, 'blog/') ? ($posts[substr($path, 5)] ?? null) : null;</code></pre>
 <p>Because the filter runs before routing, the list page, the post page and the "latest posts" block on the home page all follow the same rule. Nothing has to "run" at midnight: the first visit after the date shows the post.</p>
 <h2>The sitemap uses the same rule</h2>
-<pre><code>foreach (require $root . '/content/blog.php' as $slug =&gt; $post) {
+<pre><code>// sitemap.php, served as /sitemap.xml through a rewrite rule
+foreach (require __DIR__ . '/content/blog.php' as $slug =&gt; $post) {
     if (!empty($post['draft']) || strtotime($post['date']) &gt; time()) continue;
     $urls['/blog/' . $slug] = $post['updated'] ?? $post['date'];
 }</code></pre>
@@ -327,7 +417,7 @@ $post = str_starts_with($path, 'blog/') ? ($posts[substr($path, 5)] ?? null) : n
 <ul>
 <li><b>Time zone.</b> <code>strtotime('2026-12-18')</code> means midnight in the server's time zone. I set <code>Asia/Kolkata</code> so the post appears at midnight in India, not at 5:30 am.</li>
 <li><b>Caching.</b> Pages are cached for five minutes, so a scheduled post can appear up to five minutes late. That is fine for a blog.</li>
-<li><b>The sitemap is a file.</b> I rebuild it with a small script (<code>php tools/build-sitemap.php</code>) before a push, so a post that goes live between pushes reaches the sitemap on the next one. Links from the blog list get it found anyway.</li>
+<li><b>The sitemap follows the same rule.</b> <code>/sitemap.xml</code> is generated by PHP on each request from the same post list, so a scheduled post enters the sitemap on its day without a rebuild or a deploy.</li>
 </ul>
 HTML],
 

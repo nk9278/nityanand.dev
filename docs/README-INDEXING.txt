@@ -2,7 +2,7 @@ INDEXING KIT FOR nityanand.dev  (a note for Nityanand, not linked from the site)
 Nobody can guarantee indexing or ranking. These files only make the pages easy to find.
 
 FILES IN THE SITE ROOT (already in the repo, deployed by git push)
-- sitemap.xml and sitemap-all.xml  -> same URL list; rebuild with:  php tools/build-sitemap.php
+- sitemap.xml and sitemap-all.xml  -> generated automatically by sitemap.php (new pages and published posts appear on their own)
 - robots.txt (served by robots.php) -> one shared group for all bots, both Sitemap lines
 - llms.txt                          -> short accurate summary for AI crawlers
 - 954baa53559795e8a8588ef02cd0a08d.txt -> IndexNow key file (contains only the key)
@@ -21,6 +21,7 @@ GOOGLE (Search Console; Google does not use IndexNow)
    https://nityanand.dev/work/the-fortune-pathway
    https://nityanand.dev/work/awadh-tiles-gallery
    https://nityanand.dev/contact
+   https://nityanand.dev/white-label
 4. After a week: Indexing -> Pages. "Discovered - currently not indexed" is normal for a new site.
 5. GA4: create a property, put the G-XXXXXXX ID in GA4_ID in index.php. Events sent: generate_lead, click_call, click_whatsapp, cta_click.
 

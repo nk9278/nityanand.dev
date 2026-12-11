@@ -1,31 +1,32 @@
 <?php
 /**
  * Blog posts for /blog and /blog/{slug}.
- * Written in first person by Nityanand. Topics are chosen NOT to overlap 2ndcode.com's blog
- * (cost guides, "how to choose a developer", industry guides live there).
+ * Developer journal, first person by Nityanand: code-level build notes (problem, approach, what broke, fix).
+ * Do NOT target 2ndcode.com topics/keywords (local service, cost/price, industry guides, SEO, agencies) — see docs/project_notes/decisions.md.
+ * 'date' in the future = scheduled (hidden until that day); 'draft' => true = hidden until Nityanand adds his first-hand details.
  * body = trusted HTML written by us (no user input).
  */
 return [
 
-'lessons-from-250-websites' => [
-'title' => '250+ Websites Since 2019: 10 Lessons From a Lucknow Freelance Developer',
-'desc' => 'What building 250+ websites, apps and business systems from Lucknow since 2019 has taught me about scope, speed, enquiries and long-term maintenance.',
+'lessons-from-250-websites-built' => [
+'title' => '250+ Websites Built Since 2019: 10 Lessons From My Developer Journal',
+'desc' => 'What 250+ websites built since 2019, plus booking platforms, CRMs, APIs and Android apps, have taught me about scope, speed, forms and handover.',
 'date' => '2026-12-11', 'tag' => 'Experience',
-'related' => [['/about','About me'],['/portfolio','Portfolio'],['/web-developer-lucknow','Working with me in Lucknow']],
+'related' => [['/about','About me'],['/portfolio','Websites and apps I built'],['/blog/securing-php-admin-panel','Securing a PHP admin panel']],
 'body' => <<<'HTML'
-<p>I started building websites for businesses in 2019. Since then I have worked on more than 250 websites, plus booking platforms, CRMs, APIs and Android apps. Most of my clients are in Lucknow, and most of them are business owners, not technical teams. These are the lessons that changed how I work.</p>
+<p>I started building websites for businesses in 2019. Since then I have built 250+ websites, plus booking platforms, CRMs, APIs and Android apps. Most of my clients are in Lucknow, and most of them are business owners, not technical teams. These are the lessons that changed how I work.</p>
 <h2>1. The brief is never the real requirement</h2>
 <p>A client asks for "a website like X". What they usually need is more phone calls, fewer repeated questions from customers, or a way for staff to stop using five WhatsApp groups. I now spend the first call on the problem, not on colours. The page list comes later.</p>
 <h2>2. Write the scope down, even for small jobs</h2>
 <p>Almost every dispute I have seen between a business and a developer came from a scope that lived only in a phone call. A one-page written scope with pages, features, what the client provides and what is not included saves both sides.</p>
-<h2>3. Mobile first is not a slogan in Lucknow</h2>
+<h2>3. Mobile first is not a slogan</h2>
 <p>Nearly all enquiries for local businesses come from phones. I design the mobile layout first and check every page on a mid-range Android phone before the desktop version.</p>
 <h2>4. WhatsApp beats long forms</h2>
 <p>A visible WhatsApp button and a short form with name and phone number bring far more enquiries than a ten-field form. Ask for the rest on the call.</p>
 <h2>5. Speed problems are usually images and plugins</h2>
 <p>When a site is slow, the cause is rarely the server alone. It is usually 4&nbsp;MB photos straight from a phone, sliders and plugins nobody needs. I wrote a separate <a href="/blog/slow-php-website-speed-checklist">speed checklist</a> for this.</p>
 <h2>6. Security gets ignored until something breaks</h2>
-<p>Old PHP code, admin panels at /admin with weak passwords and forms without validation are common. I have cleaned up hacked and spammed sites more than once. The basics are not expensive; see my <a href="/blog/php-website-security-basics">security basics</a>.</p>
+<p>Old PHP code, admin panels at /admin with weak passwords and forms without validation are common. I have cleaned up hacked and spammed sites more than once. The basics are not expensive; see my <a href="/blog/securing-php-admin-panel">security basics</a>.</p>
 <h2>7. The client must own the domain and hosting</h2>
 <p>I have helped businesses that lost their website because a former developer or agency owned the domain. Your domain, hosting and email accounts should be in your name. More on this in <a href="/blog/domain-hosting-email-ownership">who should own what</a>.</p>
 <h2>8. Custom code is worth it only when the workflow is custom</h2>
@@ -38,40 +39,11 @@ return [
 <p>You get a written scope, a mobile-first build, progress links you can open on your phone, and a site you fully own. If that sounds right, <a href="/contact">send me a short enquiry</a> or message me on WhatsApp.</p>
 HTML],
 
-'website-visitors-but-no-enquiries' => [
-'title' => 'Website Gets Visitors but No Enquiries? 9 Fixes I Use for Lucknow Businesses',
-'desc' => 'Your website has traffic but the phone does not ring. The nine changes I make most often to turn local visitors into calls, WhatsApp chats and form enquiries.',
-'date' => '2026-12-11', 'tag' => 'Conversion',
-'related' => [['/website-development','Website development'],['/blog/website-enquiries-to-whatsapp-and-crm','Sending enquiries to WhatsApp'],['/contact','Ask for a review of your site']],
-'body' => <<<'HTML'
-<p>Many business owners in Lucknow tell me the same thing: "Google Analytics shows visitors, but nobody contacts us." Traffic without enquiries usually points to the page, not to SEO. These are the fixes I check first.</p>
-<h2>1. Say what you do and where in the first screen</h2>
-<p>A visitor decides in a few seconds. The first screen should state the service, the city or area and the next step. "Dental clinic in Ashiyana, Lucknow – book a check-up on WhatsApp" works better than a slider with a slogan.</p>
-<h2>2. Put the phone number and WhatsApp where thumbs reach</h2>
-<p>On mobile, a fixed Call and WhatsApp bar at the bottom of the screen is the single change that most often increases contacts. Use a real <code>tel:</code> link and a WhatsApp link with a short pre-filled message.</p>
-<h2>3. Cut the form down</h2>
-<p>Name, phone number and "what do you need" is enough. Every extra required field loses people. You can ask about budget and timeline on the call.</p>
-<h2>4. Make sure the form actually works</h2>
-<p>This sounds obvious, but I regularly find forms that send email to an address nobody checks, or that silently fail. Every enquiry should be saved in a database and sent to the owner instantly. I explain my setup in <a href="/blog/website-enquiries-to-whatsapp-and-crm">sending enquiries to WhatsApp and a simple CRM</a>.</p>
-<h2>5. Show proof close to the call to action</h2>
-<p>Real photos of your shop or team, the number of years in business, Google review count and two or three named client quotes. Stock photos reduce trust.</p>
-<h2>6. Give prices or at least a starting range</h2>
-<p>People in Lucknow want to know if they can afford you before they call. A starting price or range filters time-wasters and encourages serious buyers.</p>
-<h2>7. One page per service</h2>
-<p>If you offer five services, a single "Services" page with five bullet points will not rank or convert. Each main service needs its own page with its own details, questions and call to action.</p>
-<h2>8. Fix speed on mobile data</h2>
-<p>A page that takes eight seconds on a 4G connection loses most visitors before they see anything. Compress images, remove unused scripts and test on a real phone.</p>
-<h2>9. Check where the traffic comes from</h2>
-<p>Sometimes the "visitors" are bots, people from other cities, or job seekers. Search Console queries and Analytics location reports show whether you are attracting buyers in Lucknow at all.</p>
-<h2>Want me to look at your site?</h2>
-<p>I can review your website and list the changes that matter most, in order. <a href="/contact">Send me the link</a> with your phone number and I will get back to you.</p>
-HTML],
-
 'slow-php-website-speed-checklist' => [
 'title' => 'Slow PHP Website? My 15-Point Speed Checklist (Hostinger and cPanel)',
-'desc' => 'The 15 checks I run when a PHP or WordPress business website is slow on shared hosting: images, caching, database queries, fonts, scripts and Core Web Vitals.',
+'desc' => 'The 15 checks I run when a PHP website is slow on shared hosting: images, caching, database queries, fonts, scripts and Core Web Vitals.',
 'date' => '2026-12-11', 'tag' => 'Performance',
-'related' => [['/website-development','Website development'],['/blog/php-website-security-basics','Security basics'],['/contact','Get a speed review']],
+'related' => [['/blog/securing-php-admin-panel','Securing a PHP admin panel'],['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub to Hostinger'],['/contact','Get a speed review']],
 'body' => <<<'HTML'
 <p>Most of the sites I fix run PHP on shared hosting such as Hostinger or a cPanel server. They can be fast. When they are not, I go through this list in order, because the first items usually solve most of the problem.</p>
 <h2>Images and media</h2>
@@ -106,11 +78,11 @@ HTML],
 <p>If your site is slow and you are not sure where to start, <a href="/contact">send me the link</a>. I will tell you which of these points apply to your site.</p>
 HTML],
 
-'php-website-security-basics' => [
-'title' => 'PHP Website Security Basics for Small Businesses (From Real Clean-ups)',
+'securing-php-admin-panel' => [
+'title' => 'Securing a PHP Site and Admin Panel: CSRF, Rate Limits and Prepared Statements',
 'desc' => 'Practical security steps for small business PHP websites and admin panels: passwords, forms, SQL injection, file uploads, backups and updates, based on sites I have repaired.',
 'date' => '2026-12-11', 'tag' => 'Security',
-'related' => [['/custom-software-development','Custom software development'],['/work/the-hakiman','The Hakiman project'],['/contact','Ask for a security check']],
+'related' => [['/work/the-hakiman','The Hakiman clean-up'],['/blog/otp-login-core-php','OTP login in core PHP'],['/contact','Ask for a security check']],
 'body' => <<<'HTML'
 <p>Small business websites are rarely attacked by a person. They are attacked by bots that scan thousands of sites for the same weak spots. I have cleaned up spam injections, fake admin users and redirect hacks on PHP sites, and the cause was almost always one of the points below.</p>
 <h2>1. Protect the admin panel</h2>
@@ -141,11 +113,11 @@ HTML],
 <p>When I took over <a href="/work/the-hakiman">The Hakiman</a> e-commerce site, part of the work was exactly this kind of hardening alongside fixing the cart. If you are unsure about your own site, <a href="/contact">ask me for a security check</a>.</p>
 HTML],
 
-'otp-login-for-indian-websites' => [
-'title' => 'OTP Login for Indian Websites and Apps: SMS, WhatsApp or Email?',
+'otp-login-core-php' => [
+'title' => 'OTP Login in Core PHP: SMS, WhatsApp or Email, and the Rules I Follow',
 'desc' => 'How I choose between SMS OTP, WhatsApp OTP and email login for Indian customer portals and apps, including DLT templates, costs, delivery and security tips.',
 'date' => '2026-12-11', 'tag' => 'Development',
-'related' => [['/web-app-development','Web application development'],['/work/vexa-crm','Vexa CRM (OTP login)'],['/work/fitsmart','FitSmart (OTP login)']],
+'related' => [['/work/vexa-crm','Vexa CRM (OTP login)'],['/work/fitsmart','FitSmart (OTP login)'],['/blog/securing-php-admin-panel','Securing a PHP admin panel']],
 'body' => <<<'HTML'
 <p>Most Indian users prefer logging in with their mobile number instead of remembering a password. I have built OTP login for CRMs, a wellness app and customer portals. Here is how I decide which channel to use.</p>
 <h2>SMS OTP</h2>
@@ -169,10 +141,10 @@ HTML],
 HTML],
 
 'website-handover-checklist' => [
-'title' => 'Changing Your Website Developer? The Handover Checklist I Send Clients',
+'title' => 'Taking Over a Site From Another Developer: The Handover Checklist I Use',
 'desc' => 'Moving your website or app to a new developer: the logins, files, code, database and documents to collect from your old developer before you switch.',
 'date' => '2026-12-11', 'tag' => 'Guides',
-'related' => [['/blog/domain-hosting-email-ownership','Domain, hosting and email ownership'],['/agencies','Work with agencies'],['/contact','Talk about a takeover']],
+'related' => [['/blog/domain-hosting-email-ownership','Domain, hosting and email ownership'],['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub'],['/contact','Talk about a takeover']],
 'body' => <<<'HTML'
 <p>A good part of my work is taking over websites and apps that another developer or agency built. The technical work is the easy part. The hard part is getting access. Before you switch, collect everything on this list.</p>
 <h2>Accounts and logins</h2>
@@ -201,14 +173,14 @@ HTML],
 </ul>
 <h2>What I do after receiving access</h2>
 <p>I change passwords, remove old users, take a fresh backup, move the code into a repository you own, and write short project notes so the next change does not start from zero. Then we fix what is urgent and plan the rest.</p>
-<p>If your developer has stopped responding or you want a second opinion before switching, <a href="/contact">contact me</a>. I also work with <a href="/agencies">agencies</a> that need a reliable developer to take over client projects.</p>
+<p>If your developer has stopped responding or you want a second opinion before switching, <a href="/contact">contact me</a>.</p>
 HTML],
 
 'domain-hosting-email-ownership' => [
 'title' => 'Domain, Hosting and Business Email: Who Should Own What',
 'desc' => 'A plain guide for business owners on owning your domain, hosting, email, Google accounts and app store accounts, so you never lose your website when a developer leaves.',
 'date' => '2026-12-11', 'tag' => 'Guides',
-'related' => [['/blog/website-handover-checklist','Handover checklist'],['/website-development','Website development'],['/contact','Ask a question']],
+'related' => [['/blog/website-handover-checklist','Handover checklist'],['/blog/auto-deploy-php-github-hostinger','Code in a repository you own'],['/contact','Ask a question']],
 'body' => <<<'HTML'
 <p>If your website stopped working tomorrow, could you log in and fix it with another developer? For many small businesses the honest answer is no, because someone else owns the accounts. Here is the setup I recommend to every client.</p>
 <h2>Domain name: always yours</h2>
@@ -225,14 +197,14 @@ HTML],
 <p>Ask for the code to be kept in a Git repository where you are an owner or at least have read access. It costs nothing and protects your investment.</p>
 <h2>A simple ownership sheet</h2>
 <p>Keep one private document listing each account, the login email, the renewal date and who has access. Review it once a year.</p>
-<p>When I build for clients in Lucknow, I set up accounts in their name from day one. If you are not sure who owns your current setup, <a href="/contact">I can help you check</a>.</p>
+<p>When I build for clients, I set up accounts in their name from day one. If you are not sure who owns your current setup, <a href="/contact">I can help you check</a>.</p>
 HTML],
 
-'website-enquiries-to-whatsapp-and-crm' => [
-'title' => 'How I Send Website Enquiries to WhatsApp and a Simple CRM',
+'website-enquiries-to-whatsapp-php-mysql' => [
+'title' => 'Sending Website Enquiries to WhatsApp With PHP and MySQL',
 'desc' => 'The enquiry setup I build for small businesses: short form, database storage with a backup, instant WhatsApp alert, follow-up dates and one inbox for several websites.',
 'date' => '2026-12-11', 'tag' => 'Development',
-'related' => [['/custom-software-development','Custom software and CRM'],['/blog/website-visitors-but-no-enquiries','Visitors but no enquiries'],['/contact','Set this up for your business']],
+'related' => [['/blog/securing-php-admin-panel','Securing the form and admin'],['/work/vexa-crm','Vexa CRM'],['/contact','Ask about this setup']],
 'body' => <<<'HTML'
 <p>An enquiry that waits in an email inbox for two days is usually a lost customer. For my own sites and for clients, I use a simple setup that makes sure every enquiry is stored, seen within minutes and followed up.</p>
 <h2>1. A short form</h2>
@@ -256,13 +228,13 @@ HTML],
 'title' => 'Why I Still Build Business Software With Plain PHP and MySQL',
 'desc' => 'Why most of my CRMs, admin panels and booking systems use plain PHP and MySQL on ordinary hosting, and when I choose Flutter, Next.js or a framework instead.',
 'date' => '2026-12-11', 'tag' => 'Development',
-'related' => [['/custom-software-development','Custom software development'],['/web-app-development','Web application development'],['/portfolio','Projects']],
+'related' => [['/portfolio','Websites and apps I built'],['/blog/lessons-from-250-websites-built','10 lessons from 250+ websites'],['/contact','Talk about a project']],
 'body' => <<<'HTML'
 <p>Developers often ask why I build CRMs, booking platforms and admin panels in plain PHP and MySQL instead of a popular framework. The short answer: for most small and medium businesses in India, it is the cheapest system to host, the easiest to hand over and fast enough.</p>
 <h2>It runs on the hosting businesses already have</h2>
 <p>Almost every Indian hosting plan supports PHP and MySQL. My clients do not need a separate Node server, a container platform or a monthly cloud bill to run a CRM for ten users.</p>
 <h2>It is easy to hand over</h2>
-<p>Many developers in Lucknow and across India know PHP. If a client later wants someone else to maintain the system, they can find that person. I keep the code simple, use clear folders and leave project notes.</p>
+<p>Many developers across India know PHP. If a client later wants someone else to maintain the system, they can find that person. I keep the code simple, use clear folders and leave project notes.</p>
 <h2>It is fast enough for real workloads</h2>
 <p>With proper indexes, prepared statements and a little caching, PHP comfortably handles the traffic of a local business, a dealer network or a membership app. Systems like <a href="/work/vexa-crm">Vexa CRM</a> and <a href="/work/fitsmart">FitSmart</a> run on this stack.</p>
 <h2>What I do differently from "old PHP"</h2>
@@ -281,32 +253,132 @@ HTML],
 <p>The right stack depends on who will run, pay for and maintain the system. If you are planning software for your business, <a href="/contact">tell me about the workflow</a> and I will suggest what fits.</p>
 HTML],
 
-'white-label-developer-for-agencies' => [
-'title' => 'How I Work as a White-Label Developer for Agencies',
-'desc' => 'How marketing and design agencies work with me as a white-label web and app developer: briefs, communication, timelines, code ownership and confidentiality.',
-'date' => '2026-12-11', 'tag' => 'Agencies',
-'related' => [['/agencies','Work with agencies'],['/blog/website-handover-checklist','Handover checklist'],['/contact','Discuss a partnership']],
+'auto-deploy-php-github-hostinger' => [
+'title' => 'Auto-Deploying a PHP Site From GitHub to Hostinger (and What It Caught)',
+'desc' => 'How I deploy a plain PHP site by pushing to GitHub: Hostinger Git deploy, a CI check that lints every PHP file, secrets kept out of the repo, and the bugs it exposed.',
+'date' => '2026-12-15', 'tag' => 'Deployment',
+'related' => [['/blog/securing-php-admin-panel','Securing a PHP admin panel'],['/blog/scheduled-publish-blog-plain-php','Scheduled blog posts without cron'],['/blog/website-handover-checklist','Handover checklist']],
 'body' => <<<'HTML'
-<p>A large share of my work comes through agencies: marketing agencies, designers and consultants who sell websites and apps to their clients but do not have an in-house developer. Here is how that usually works.</p>
-<h2>You own the client relationship</h2>
-<p>I work behind your brand. I do not contact your client unless you ask me to, and the project is delivered under your name. Confidentiality is part of the agreement.</p>
-<h2>A clear brief per project</h2>
-<p>I ask for the scope, design files or references, content, deadline and who approves the work. If the brief has gaps, I list questions before I start, not halfway through.</p>
-<h2>Staging links and regular updates</h2>
-<p>You get a staging link early and updates at agreed points, so you can show progress to your client. Changes are tracked in one list so nothing gets lost in chat messages.</p>
-<h2>Code and accounts in the client's name</h2>
-<p>Hosting, domain and app store accounts stay with the end client or the agency, never with me. Code is kept in a repository you can access.</p>
-<h2>What I take on</h2>
+<p>This website is plain PHP with no build step, and it goes live in exactly one way: I push to the <code>main</code> branch on GitHub. I never edit files in the hosting file manager any more. Here is the setup and what it caught.</p>
+<h2>The problem</h2>
+<p>Uploading files by FTP or editing them in a hosting file manager has two weak spots: it is easy to overwrite a newer file with an older copy, and nothing stops a small syntax error from reaching the live site. I wanted every change to be recorded, checked and reversible.</p>
+<h2>My approach</h2>
 <ul>
-<li>Business websites and e-commerce stores in PHP or WordPress.</li>
-<li>Custom portals, CRMs and booking systems.</li>
-<li>Flutter Android apps and website-to-app projects, including Play Store submission.</li>
-<li>API integrations such as payment gateways, SMS, WhatsApp and travel APIs.</li>
-<li>Fixes and takeovers of sites built by someone else.</li>
+<li><b>GitHub is the source of truth.</b> Hostinger's Git deployment pulls the repository into <code>public_html</code> on every push to <code>main</code>.</li>
+<li><b>A CI job runs before I trust the push.</b> GitHub Actions lints every PHP file on PHP 8.1 to 8.4 and smoke-tests the main URLs with PHP's built-in server.</li>
+<li><b>No secrets in Git.</b> The database login lives in a private folder one level above <code>public_html</code>; the repository only has a sample file.</li>
 </ul>
-<h2>Pricing</h2>
-<p>For agencies I quote per project after reading the brief, with clear milestones. Small fixes can be billed per task.</p>
-<p>If you run an agency and need a dependable developer, <a href="/agencies">read more</a> or <a href="/contact">send me your first brief</a>.</p>
+<pre><code>- name: Lint every PHP file
+  run: |
+    find . -type f -name '*.php' -print0 |
+      while IFS= read -r -d '' f; do php -l "$f"; done
+
+- name: Smoke test
+  run: |
+    php -S 127.0.0.1:8080 tests/router.php &amp;
+    for path in / /portfolio /contact /about; do
+      code=$(curl -s -o /tmp/p.html -w '%{http_code}' "http://127.0.0.1:8080$path")
+      test "$code" = "200"
+    done</code></pre>
+<p>The same job also checks that the staging domain sends <code>noindex</code> while the real domain stays indexable, so a test copy never ends up in Google.</p>
+<h2>What broke</h2>
+<p><b>A real 404 that returned 200.</b> Unknown URLs showed "Page not found" but sent status 200, because <code>http_response_code(404)</code> ran after HTML had already started. The fix was to decide whether the route exists before printing anything.</p>
+<pre><code>$routeExists = $path === '' || $meta !== null || $project !== null || $post !== null;
+if (!$routeExists) { http_response_code(404); $canonical = ''; }
+head($title, $desc, $canonical, $person, $robots); // output starts only here</code></pre>
+<p><b>Enquiries saved only to the backup file.</b> The form wrote to JSON but never reached MySQL. The cause was simple: the private <code>db-config.php</code> had never been created on the server, because it is (correctly) not in Git. Every deploy checklist I write now has a line for server-only files.</p>
+<h2>The final setup</h2>
+<p>Push to <code>main</code>, CI goes green, Hostinger pulls, done. Rollback is a <code>git revert</code> and another push.</p>
+HTML],
+
+'scheduled-publish-blog-plain-php' => [
+'title' => 'A Scheduled-Publish Blog in Plain PHP, Without Cron',
+'desc' => 'How this blog publishes posts on a future date with no cron job and no database: a date check when the page loads, the same rule in the sitemap, and drafts that stay hidden.',
+'date' => '2026-12-18', 'tag' => 'PHP',
+'related' => [['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub'],['/blog/why-i-build-with-php-and-mysql','Why I still use plain PHP'],['/blog/slow-php-website-speed-checklist','PHP speed checklist']],
+'body' => <<<'HTML'
+<p>I wanted to write several posts in one sitting but publish them over a few weeks. The blog on this site has no database and no admin panel: posts are a PHP array in one file. Shared hosting cron is clumsy, so I skipped it.</p>
+<h2>The problem</h2>
+<p>When I first added a batch of posts, every one of them carried the same date. Readers and search engines see ten posts appear on one day, which looks like bulk content even when it is not.</p>
+<h2>My approach: check the date when the page loads</h2>
+<p>Each post has a <code>date</code>. A post whose date is in the future simply does not exist yet: it is not listed, its URL returns 404, and it is not in the sitemap. A <code>draft</code> flag hides a post until I finish it.</p>
+<pre><code>$posts = array_filter(
+    require __DIR__ . '/content/blog.php',
+    fn($p) =&gt; empty($p['draft']) &amp;&amp; strtotime($p['date']) &lt;= time()
+);
+$post = str_starts_with($path, 'blog/') ? ($posts[substr($path, 5)] ?? null) : null;</code></pre>
+<p>Because the filter runs before routing, the list page, the post page and the "latest posts" block on the home page all follow the same rule. Nothing has to "run" at midnight: the first visit after the date shows the post.</p>
+<h2>The sitemap uses the same rule</h2>
+<pre><code>foreach (require $root . '/content/blog.php' as $slug =&gt; $post) {
+    if (!empty($post['draft']) || strtotime($post['date']) &gt; time()) continue;
+    $urls['/blog/' . $slug] = $post['updated'] ?? $post['date'];
+}</code></pre>
+<h2>What to watch</h2>
+<ul>
+<li><b>Time zone.</b> <code>strtotime('2026-12-18')</code> means midnight in the server's time zone. I set <code>Asia/Kolkata</code> so the post appears at midnight in India, not at 5:30 am.</li>
+<li><b>Caching.</b> Pages are cached for five minutes, so a scheduled post can appear up to five minutes late. That is fine for a blog.</li>
+<li><b>The sitemap is a file.</b> I rebuild it with a small script (<code>php tools/build-sitemap.php</code>) before a push, so a post that goes live between pushes reaches the sitemap on the next one. Links from the blog list get it found anyway.</li>
+</ul>
+HTML],
+
+'angel-one-smartapi-mcx-rates-php' => [
+'draft' => true,
+'title' => 'Live MCX Gold and Silver Rates in PHP With Angel One SmartAPI',
+'desc' => 'How I pull live MCX gold and silver rates from Angel One SmartAPI in PHP, cache them, and serve them to several jewellery websites from one rate API.',
+'date' => '2026-12-22', 'tag' => 'APIs',
+'related' => [['/work/metal-rate-api','Metal Rate API'],['/work/narayan-jewellers','Narayan Jewellers']],
+'body' => <<<'HTML'
+<p>DRAFT — needs Nityanand's first-hand details before publishing: login/session flow you used, which instrument tokens, how often you poll, how you cache, what broke (token expiry, market holidays, rate limits) and the final fix. Add a short PHP snippet from the real Metal Rate API (no keys).</p>
+HTML],
+
+'flutter-webview-app-play-store-rejection' => [
+'draft' => true,
+'title' => 'Fixing a Flutter WebView App Rejected Under Google Play Policy',
+'desc' => 'The Play Store rejection I got for a Flutter WebView app, what the policy actually wanted, and the changes that got it approved.',
+'date' => '2026-12-29', 'tag' => 'Flutter',
+'related' => [['/work/the-fortune-pathway','The Fortune Pathway app']],
+'body' => <<<'HTML'
+<p>DRAFT — needs: the exact rejection reason/policy name, the app (e.g. The Fortune Pathway), what you changed (native screens, offline page, account deletion, privacy policy, permissions), and how long re-review took. Add screenshots of the policy email (redacted).</p>
+HTML],
+
+'flutter-webview-app-fast' => [
+'draft' => true,
+'title' => 'Making a Flutter WebView App Feel Fast: Caching, Splash and an Offline Page',
+'desc' => 'What I do to make a Flutter WebView app feel like a native app: splash timing, caching, a proper offline page and handling the back button.',
+'date' => '2027-01-05', 'tag' => 'Flutter',
+'related' => [['/work/the-fortune-pathway','The Fortune Pathway app']],
+'body' => <<<'HTML'
+<p>DRAFT — needs: your real Flutter setup (webview package and version), splash approach, cache settings, offline page, back-button handling, before/after timings you measured, and what broke.</p>
+HTML],
+
+'flutter-app-core-php-rest-api-token-login' => [
+'draft' => true,
+'title' => 'Connecting a Flutter App to a Core-PHP REST API With Token Login',
+'desc' => 'How I connect a Flutter app to a core-PHP REST API: OTP login, issuing and storing a token, protecting endpoints and handling expiry.',
+'date' => '2027-01-12', 'tag' => 'Flutter',
+'related' => [['/work/awadh-tiles-gallery','Awadh Tiles dealer app'],['/blog/otp-login-core-php','OTP login in core PHP']],
+'body' => <<<'HTML'
+<p>DRAFT — needs: your token format and storage (DB table, expiry), the PHP middleware you use, how the Flutter app stores and refreshes the token, the OTP + PIN flow from Awadh Tiles, and one bug you hit.</p>
+HTML],
+
+'flutter-php-stock-catalogue-app' => [
+'draft' => true,
+'title' => 'How I Built a Stock Catalogue App With an Admin Panel (Flutter + PHP)',
+'desc' => 'Build notes from a dealer catalogue app: Flutter screens, a PHP and MySQL admin panel, live stock, orders and OTP/PIN login.',
+'date' => '2027-01-19', 'tag' => 'Flutter',
+'related' => [['/work/awadh-tiles-gallery','Awadh Tiles dealer app']],
+'body' => <<<'HTML'
+<p>DRAFT — needs: data model (products, stock, dealers, orders), how stock stays in sync, image handling, the hardest problem, time taken and what you would do differently. Add app screenshots.</p>
+HTML],
+
+'play-store-release-checklist' => [
+'draft' => true,
+'title' => 'The Play Store Release Checklist I Follow for Client Apps',
+'desc' => 'My checklist before pressing release on Google Play: signing, versioning, store listing, data safety form, privacy policy, testing tracks and review times.',
+'date' => '2027-01-26', 'tag' => 'Android',
+'related' => [['/work/the-fortune-pathway','The Fortune Pathway app'],['/work/awadh-tiles-gallery','Awadh Tiles dealer app']],
+'body' => <<<'HTML'
+<p>DRAFT — needs: your actual checklist items, which account the app is published under, testing track you use, data safety answers you commonly give, and review times you have seen.</p>
 HTML],
 
 ];

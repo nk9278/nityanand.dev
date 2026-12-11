@@ -31,3 +31,13 @@
 - 2026-12-11: Consent stays hidden field + notice text (user's earlier choice); 2ndcode.com uses a checkbox — revisit if DPDP rules tighten.
 - 2026-12-11: Fonts and text sizes are fixed by the user; only form inputs went to 16px to stop iOS zoom.
 - 2026-12-11: Rejected after debate: llms.txt, new @nityanand.dev mailbox, sameAs to other organisations, non-sticky header, font-weight refactor.
+
+## 2026-12-11 - Site role changed by owner's master prompt (supersedes earlier keyword-map/pricing decisions of the same day)
+- nityanand.dev = personal brand: ranks for his NAME ("Nityanand", "Nityanand developer/web developer/app developer/Flutter developer/2nd Code/Lucknow/portfolio") and SKILLS without city/company/cost ("PHP developer portfolio", "Core PHP and MySQL developer", "Flutter developer portfolio India", "Flutter WebView app developer", "full stack PHP and Flutter developer", "API integration developer (PHP)").
+- 2ndcode.com owns ALL local service keywords (website/web/app development/design in Lucknow, freelance developer Lucknow, near me, banane wala), all cost/price keywords, GBP, pricing, services, industry guides, SEO, agencies/white-label, redesign/maintenance, other cities. Never use them in titles, H1/H2 or meta here; old pages 301 to 2ndcode.com.
+- No street address / maps / LocalBusiness here. City only "Lucknow, India". Phone, email, WhatsApp allowed.
+- One contextual 2ndcode.com link (home hero, About text); app project pages may link https://2ndcode.com/services/app-development. No sitewide footer cross-links, no copied 2ndcode text, no link exchanges.
+- Case pages tell the build story; 2ndcode.com tells the business story. Never copy text between them.
+- Leads: own MySQL user with INSERT-only rights on `leads`; no fallback to 2ndcode.com's config; this site never creates/alters the table.
+- Blog: developer journal, code-level, first person. Don't invent first-hand details — drafts stay hidden until Nityanand supplies them.
+- Deploy only via git push to GitHub (Hostinger auto-deploy), never via hPanel/browser.

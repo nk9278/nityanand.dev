@@ -33,7 +33,6 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 
 ## content/  (blocked from web)
 - `blog.php` → 10 first-person posts: slug => title, desc, date, tag, related, body (HTML). Topics must NOT overlap 2ndcode.com blog (no cost guides / how-to-choose posts).
-- `areas.php` → 6 area pages (alambagh, ashiyana, mahanagar, vikas-nagar, rajajipuram, chinhat). Areas/angles must NOT overlap 2ndcode.com area posts (Jankipuram, Aliganj, Gomti Nagar Ext, Hazratganj, Aminabad, Gomti Nagar, Krishna Nagar). Keep < 30 pages.
 
 ## tools/  (blocked from web)
 - `build-sitemap.php` → regenerates sitemap.xml (with lastmod) from metaMap, projects, blog, areas. RUN after adding pages: `php tools/build-sitemap.php`
@@ -53,7 +52,13 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `docs/.htaccess` → blocks public access to docs/ (project notes)
 
 ## CI / tests
+- `tests/crawl.sh` → crawls sitemap pages on a running local server, fails on any internal link that is not 200/301
 - `tests/form-token.php` → assert self-check for the signed form token + page-field validation
 - `og-image.jpg` (root) → 1200x630 social share image used in og:image/twitter:image
 - `.github/workflows/php-diagnostic-agent.yml` → PHP 8.1–8.4 lint, required files, portrait JPEG, no debug token/iframes, robots smoke tests
 - `tests/router.php` → router for `php -S` built-in server tests
+
+## 2026-12-11 repositioning (current)
+- Routes now: /, /about, /portfolio (#websites, #apps), /work/{slug} (build story), /blog (+ scheduled/draft filter), /blog/{slug}, /contact, /privacy, /thank-you, /admin/. `$moved` in index.php = 301 map (old service/price/area/agency URLs → 2ndcode.com; renamed posts → new slugs).
+- `$projects` 8th element 'app' marks apps. Case text in `$caseStudyContent` (work, engineering, focus); h1 overrides in the case template.
+- content/areas.php deleted. content/blog.php: 'draft' => true or future 'date' = hidden.

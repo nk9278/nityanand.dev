@@ -45,7 +45,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl --silent --output /dev/null http://127.0.0.1:8080/ && break || sleep 1; done
-          for path in / /web-developer-lucknow /website-development /web-app-development /android-app-development /custom-software-development /portfolio /contact /pricing /about; do
+          for path in / /portfolio /contact /about /blog /privacy; do
             code=$(curl --silent --output /tmp/page.html --write-out '%{http_code}' "http://127.0.0.1:8080$path")
             test "$code" = "200"
             grep -q '<title>' /tmp/page.html
@@ -62,6 +62,10 @@ jobs:
           production_robots=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/robots.php)
           printf '%s' "$production_robots" | grep -q 'Sitemap: https://nityanand.dev/sitemap.xml'
           grep -Fq 'RewriteRule ^robots\.txt$ robots.php' .htaccess
+          # Pages moved to 2ndcode.com must redirect, never 200.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/pricing)" = "301"
+          # Every internal link on every sitemap page must resolve.
+          bash tests/crawl.sh http://127.0.0.1:8080
           echo 'PHP smoke tests passed.'
       - name: Upload server log on failure
         if: failure()

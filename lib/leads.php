@@ -74,11 +74,9 @@ function nd_form_fail(string $code, int $status): void {
 
 /** Where the DB login is looked for, in order. No password is ever stored in Git. */
 function nd_db_config_paths(): array {
-    $domains = dirname(__DIR__, 3);   // Hostinger: /home/<user>/domains/nityanand.dev/public_html/lib → /home/<user>/domains
-    return [
-        STORE . '/db-config.php',                                        // 1. nityanand.dev private folder
-        $domains . '/2ndcode.com/public_html/storage/db-config.php',      // 2. reuse 2ndcode.com's server config (same Hostinger account, same DB)
-    ];
+    // Only this site's own login: a MySQL user with INSERT-only rights on `leads` (see lib/db-config.sample.php).
+    // No fallback to 2ndcode.com's full-rights config.
+    return [STORE . '/db-config.php'];
 }
 
 function nd_db_config(): array {
@@ -119,7 +117,6 @@ function nd_db(): ?PDO {
              PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 5]
         );
         $pdo->exec("SET time_zone = '+05:30'");
-        nd_db_schema($pdo);
     } catch (Throwable $e) {
         error_log('nityanand lead DB: ' . $e->getMessage());
         $GLOBALS['ND_DB_ERROR'] = $e instanceof PDOException ? 'login or host rejected (SQLSTATE ' . $e->getCode() . ')' : 'connection failed';
@@ -128,37 +125,7 @@ function nd_db(): ?PDO {
     return $pdo;
 }
 
-/** Same table as 2ndcode.com (includes/leads-schema.sql). Safe to run many times. */
-function nd_db_schema(PDO $db): void {
-    $flag = STORE . '/db-schema-v1';
-    if (is_file($flag)) return;
-    $db->exec("CREATE TABLE IF NOT EXISTS leads (
-        id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-        uid CHAR(16) NOT NULL,
-        site VARCHAR(60) NOT NULL DEFAULT '2ndcode.com',
-        created_at DATETIME NOT NULL,
-        name VARCHAR(80) NOT NULL DEFAULT '',
-        phone VARCHAR(20) NOT NULL DEFAULT '',
-        email VARCHAR(120) NOT NULL DEFAULT '',
-        need VARCHAR(80) NOT NULL DEFAULT '',
-        budget VARCHAR(40) NOT NULL DEFAULT '',
-        timeline VARCHAR(40) NOT NULL DEFAULT '',
-        business VARCHAR(60) NOT NULL DEFAULT '',
-        location VARCHAR(60) NOT NULL DEFAULT '',
-        message TEXT NULL,
-        source VARCHAR(255) NOT NULL DEFAULT '',
-        cluster VARCHAR(60) NOT NULL DEFAULT '',
-        consent VARCHAR(3) NOT NULL DEFAULT 'no',
-        ip VARCHAR(45) NOT NULL DEFAULT '',
-        score VARCHAR(10) NOT NULL DEFAULT '',
-        PRIMARY KEY (id),
-        UNIQUE KEY uq_uid (uid),
-        KEY idx_site (site),
-        KEY idx_created (created_at)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-    @file_put_contents($flag, date('c'));
-}
-
+/** The `leads` table already exists (created by 2ndcode.com, includes/leads-schema.sql). This site never creates or alters it. */
 function nd_db_insert(PDO $db, array $l): void {
     $st = $db->prepare('INSERT IGNORE INTO leads (uid, site, created_at, name, phone, email, need, budget, timeline, business, location, message, source, cluster, consent, ip, score)
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
@@ -205,6 +172,14 @@ function nd_leads(): array {
     return $out;
 }
 
+/** Indian mobile → 10 digits starting 6–9 (accepts +91, 0, spaces, dashes, brackets); anything else → ''. */
+function nd_clean_phone(string $raw): string {
+    $d = (string) preg_replace('/\D/', '', mb_substr($raw, 0, 30));
+    if (strlen($d) === 12 && str_starts_with($d, '91')) $d = substr($d, 2);
+    elseif (strlen($d) === 11 && $d[0] === '0') $d = substr($d, 1);
+    return preg_match('/^[6-9]\d{9}$/', $d) && !preg_match('/^(\d)\1{9}$/', $d) ? $d : '';
+}
+
 /** Max 5 enquiries per visitor IP per hour. */
 function nd_rate_ok(string $ip): bool {
     $f = STORE . '/rate_' . md5($ip) . '.txt';
@@ -225,8 +200,7 @@ function nd_handle_enquiry(): void {
     $clean = fn(string $k, int $max) => trim(mb_substr((string) preg_replace('/[\r\n\t]+/', ' ', (string) ($_POST[$k] ?? '')), 0, $max));
     $pick = fn(string $k, array $allowed) => in_array((string) ($_POST[$k] ?? ''), $allowed, true) ? (string) $_POST[$k] : '';
 
-    $phone = (string) preg_replace('/[^0-9+ ]/', '', $clean('phone', 20));
-    if (strlen((string) preg_replace('/\D/', '', $phone)) < 10) $phone = '';
+    $phone = nd_clean_phone((string) ($_POST['phone'] ?? ''));
     $lead = [
         'id'       => bin2hex(random_bytes(8)),
         'created'  => date('c'),
@@ -239,7 +213,7 @@ function nd_handle_enquiry(): void {
         'business' => mb_substr($pick('business', ND_BUSINESS_TYPES), 0, 60),
         'location' => $clean('location', 60),
         'message'  => trim(mb_substr((string) ($_POST['message'] ?? ''), 0, 2000)),
-        'source'   => nd_form_page(),
+        'source'   => ND_SITE . nd_form_page(),
         'cluster'  => 'contact',
         'consent'  => !empty($_POST['consent']) ? 'yes' : 'no',
         'ip'       => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),

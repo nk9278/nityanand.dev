@@ -9,10 +9,11 @@
 return [
 
 'lessons-from-250-websites-built' => [
+'seo_title' => '10 Lessons From 250+ Websites Built Since 2019 | Nityanand',
 'title' => '250+ Websites Built Since 2019: 10 Lessons From My Developer Journal',
 'desc' => 'What 250+ websites built since 2019, plus booking platforms, CRMs, APIs and Android apps, have taught me about scope, speed, forms and handover.',
 'date' => '2026-12-11', 'tag' => 'Experience',
-'related' => [['/about','About me'],['/portfolio','Websites and apps I built'],['/blog/securing-php-admin-panel','Securing a PHP admin panel']],
+'related' => [['/about','About me'],['/portfolio','Websites and apps I built'],['/blog/why-i-build-with-php-and-mysql','Why I still use plain PHP and MySQL'],['/blog/website-enquiries-to-whatsapp-php-mysql','Website enquiries to WhatsApp']],
 'body' => <<<'HTML'
 <p>I started building websites for businesses in 2019. Since then I have built 250+ websites, plus booking platforms, CRMs, APIs and Android apps. Most of my clients are in Lucknow, and most of them are business owners, not technical teams. These are the lessons that changed how I work.</p>
 <h2>1. The brief is never the real requirement</h2>
@@ -40,10 +41,11 @@ return [
 HTML],
 
 'slow-php-website-speed-checklist' => [
+'seo_title' => 'Slow PHP Website? My 15-Point Speed Checklist | Nityanand',
 'title' => 'Slow PHP Website? My 15-Point Speed Checklist (Hostinger and cPanel)',
 'desc' => 'The 15 checks I run when a PHP website is slow on shared hosting: images, caching, database queries, fonts, scripts and Core Web Vitals.',
 'date' => '2026-12-11', 'tag' => 'Performance',
-'related' => [['/blog/securing-php-admin-panel','Securing a PHP admin panel'],['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub to Hostinger'],['/contact','Get a speed review']],
+'related' => [['/blog/securing-php-admin-panel','Securing a PHP admin panel'],['/blog/why-i-build-with-php-and-mysql','Why I still use plain PHP and MySQL'],['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub to Hostinger'],['/contact','Get a speed review']],
 'body' => <<<'HTML'
 <p>Most of the sites I fix run PHP on shared hosting such as Hostinger or a cPanel server. They can be fast. When they are not, I go through this list in order, because the first items usually solve most of the problem.</p>
 <h2>Images and media</h2>
@@ -79,10 +81,11 @@ HTML],
 HTML],
 
 'securing-php-admin-panel' => [
+'seo_title' => 'Securing a PHP Admin Panel: CSRF and Rate Limits | Nityanand',
 'title' => 'Securing a PHP Site and Admin Panel: CSRF, Rate Limits and Prepared Statements',
-'desc' => 'Practical security steps for small business PHP websites and admin panels: passwords, forms, SQL injection, file uploads, backups and updates, based on sites I have repaired.',
+'desc' => 'How I secure a PHP site and admin panel: prepared statements, CSRF tokens, rate limits, safe uploads, secrets out of Git and sessions done right.',
 'date' => '2026-12-11', 'tag' => 'Security',
-'related' => [['/work/the-hakiman','The Hakiman clean-up'],['/blog/otp-login-core-php','OTP login in core PHP'],['/contact','Ask for a security check']],
+'related' => [['/work/the-hakiman','The Hakiman clean-up'],['/blog/otp-login-core-php','OTP login in core PHP'],['/blog/website-enquiries-to-whatsapp-php-mysql','Website enquiries to WhatsApp'],['/contact','Ask for a security check']],
 'body' => <<<'HTML'
 <p>Small business websites are rarely attacked by a person. They are attacked by bots that scan thousands of sites for the same weak spots. I have cleaned up spam injections, fake admin users and redirect hacks on PHP sites, and the cause was almost always one of the points below.</p>
 <h2>1. Protect the admin panel</h2>
@@ -114,8 +117,9 @@ HTML],
 HTML],
 
 'otp-login-core-php' => [
+'seo_title' => 'OTP Login in Core PHP: SMS, WhatsApp or Email | Nityanand',
 'title' => 'OTP Login in Core PHP: SMS, WhatsApp or Email, and the Rules I Follow',
-'desc' => 'How I choose between SMS OTP, WhatsApp OTP and email login for Indian customer portals and apps, including DLT templates, costs, delivery and security tips.',
+'desc' => 'When to use SMS, WhatsApp or email OTP for logins in core PHP, what each one costs you in reliability, and the security rules I follow.',
 'date' => '2026-12-11', 'tag' => 'Development',
 'related' => [['/work/vexa-crm','Vexa CRM (OTP login)'],['/work/fitsmart','FitSmart (OTP login)'],['/blog/securing-php-admin-panel','Securing a PHP admin panel']],
 'body' => <<<'HTML'
@@ -141,6 +145,7 @@ HTML],
 HTML],
 
 'website-handover-checklist' => [
+'seo_title' => 'Taking Over a Site From Another Developer | Nityanand',
 'title' => 'Taking Over a Site From Another Developer: The Handover Checklist I Use',
 'desc' => 'Moving your website or app to a new developer: the logins, files, code, database and documents to collect from your old developer before you switch.',
 'date' => '2026-12-11', 'tag' => 'Guides',
@@ -177,8 +182,9 @@ HTML],
 HTML],
 
 'domain-hosting-email-ownership' => [
+'seo_title' => 'Domain, Hosting and Email: Who Should Own What | Nityanand',
 'title' => 'Domain, Hosting and Business Email: Who Should Own What',
-'desc' => 'A plain guide for business owners on owning your domain, hosting, email, Google accounts and app store accounts, so you never lose your website when a developer leaves.',
+'desc' => 'Who should own the domain, hosting, business email and code of a website, and the setup I use so a business never loses access to its own site.',
 'date' => '2026-12-11', 'tag' => 'Guides',
 'related' => [['/blog/website-handover-checklist','Handover checklist'],['/blog/auto-deploy-php-github-hostinger','Code in a repository you own'],['/contact','Ask a question']],
 'body' => <<<'HTML'
@@ -201,8 +207,9 @@ HTML],
 HTML],
 
 'website-enquiries-to-whatsapp-php-mysql' => [
+'seo_title' => 'Website Enquiries to WhatsApp With PHP and MySQL | Nityanand',
 'title' => 'Sending Website Enquiries to WhatsApp With PHP and MySQL',
-'desc' => 'The enquiry setup I build for small businesses: short form, database storage with a backup, instant WhatsApp alert, follow-up dates and one inbox for several websites.',
+'desc' => 'How I send website form enquiries to WhatsApp with PHP and MySQL: saving every lead first, scoring it, and alerting the owner on WhatsApp.',
 'date' => '2026-12-11', 'tag' => 'Development',
 'related' => [['/blog/securing-php-admin-panel','Securing the form and admin'],['/work/vexa-crm','Vexa CRM'],['/contact','Ask about this setup']],
 'body' => <<<'HTML'
@@ -225,8 +232,9 @@ HTML],
 HTML],
 
 'why-i-build-with-php-and-mysql' => [
+'seo_title' => 'Why I Still Build With Plain PHP and MySQL | Nityanand',
 'title' => 'Why I Still Build Business Software With Plain PHP and MySQL',
-'desc' => 'Why most of my CRMs, admin panels and booking systems use plain PHP and MySQL on ordinary hosting, and when I choose Flutter, Next.js or a framework instead.',
+'desc' => 'Why I still build business software in plain PHP and MySQL: fast hosting, easy handover, few dependencies, and where I do use other tools.',
 'date' => '2026-12-11', 'tag' => 'Development',
 'related' => [['/portfolio','Websites and apps I built'],['/blog/lessons-from-250-websites-built','10 lessons from 250+ websites'],['/contact','Talk about a project']],
 'body' => <<<'HTML'
@@ -254,8 +262,9 @@ HTML],
 HTML],
 
 'auto-deploy-php-github-hostinger' => [
+'seo_title' => 'Auto-Deploy a PHP Site From GitHub to Hostinger | Nityanand',
 'title' => 'Auto-Deploying a PHP Site From GitHub to Hostinger (and What It Caught)',
-'desc' => 'How I deploy a plain PHP site by pushing to GitHub: Hostinger Git deploy, a CI check that lints every PHP file, secrets kept out of the repo, and the bugs it exposed.',
+'desc' => 'How I deploy a plain PHP site by pushing to GitHub: Hostinger Git deploy, a CI lint check, secrets kept out of Git, and the bugs it caught.',
 'date' => '2026-12-15', 'tag' => 'Deployment',
 'related' => [['/blog/securing-php-admin-panel','Securing a PHP admin panel'],['/blog/scheduled-publish-blog-plain-php','Scheduled blog posts without cron'],['/blog/website-handover-checklist','Handover checklist']],
 'body' => <<<'HTML'
@@ -292,8 +301,9 @@ head($title, $desc, $canonical, $person, $robots); // output starts only here</c
 HTML],
 
 'scheduled-publish-blog-plain-php' => [
+'seo_title' => 'Scheduled Blog Posts in Plain PHP Without Cron | Nityanand',
 'title' => 'A Scheduled-Publish Blog in Plain PHP, Without Cron',
-'desc' => 'How this blog publishes posts on a future date with no cron job and no database: a date check when the page loads, the same rule in the sitemap, and drafts that stay hidden.',
+'desc' => 'How this blog publishes posts on a future date with no cron and no database: a date check on page load, the same rule in the sitemap, and drafts.',
 'date' => '2026-12-18', 'tag' => 'PHP',
 'related' => [['/blog/auto-deploy-php-github-hostinger','Auto-deploying PHP from GitHub'],['/blog/why-i-build-with-php-and-mysql','Why I still use plain PHP'],['/blog/slow-php-website-speed-checklist','PHP speed checklist']],
 'body' => <<<'HTML'

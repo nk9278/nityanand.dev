@@ -175,3 +175,6 @@ h3,.svc h3,.steps h3,.postlist h3,.project-card-copy h3{font-weight:600;letter-s
 .author{display:flex;gap:18px;align-items:flex-start;border-top:1px solid var(--line);margin-top:46px;padding-top:24px}.author img{width:72px;height:90px;object-fit:cover;flex:none}.author b{display:block}.author span{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}.author p{margin:0;font-size:15px}
 @media(max-width:800px){html{scroll-padding-bottom:70px}}
 .lead a{text-decoration:underline;text-underline-offset:3px}
+/* 2026-12-11: audit pass — visible breadcrumbs, 44px footer targets on mobile */
+.crumbs{padding:14px 7vw 0;font:500 12px/1.6 var(--mono);letter-spacing:.08em;color:var(--muted);background:var(--soft)}.crumbs a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}.crumbs span[aria-current]{color:#4a4a4a}
+@media(max-width:800px){.footer a{min-height:44px;display:flex;align-items:center;padding:0}}

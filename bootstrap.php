@@ -5,7 +5,7 @@ if(!is_dir($private)&&!@mkdir($private,0700,true))$private=__DIR__.'/storage';
 if(!is_dir($private))@mkdir($private,0700,true);
 @chmod($private,0700);
 define('STORE',$private);define('LEADS',STORE.'/leads.json');define('AUTH',STORE.'/admin.json');define('SETUP_TOKEN_FILE',STORE.'/admin-setup-token.txt');
-ini_set('display_errors','0');ini_set('log_errors','1');ini_set('error_log',STORE.'/php-errors.log');error_reporting(E_ALL);
+ini_set('display_errors','0');header_remove('X-Powered-By');ini_set('log_errors','1');ini_set('error_log',STORE.'/php-errors.log');error_reporting(E_ALL);
 if(!is_file(AUTH)&&!is_file(SETUP_TOKEN_FILE)&&is_writable(STORE)){file_put_contents(SETUP_TOKEN_FILE,bin2hex(random_bytes(24)),LOCK_EX);@chmod(SETUP_TOKEN_FILE,0600);}
 session_name('nityanand_admin');if(session_status()!==PHP_SESSION_ACTIVE){$https=!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off';session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>$https,'httponly'=>true,'samesite'=>'Strict']);session_start();}
 function h($v){return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}

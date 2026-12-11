@@ -66,6 +66,9 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/pricing)" = "301"
           # Every internal link on every sitemap page must resolve.
           bash tests/crawl.sh http://127.0.0.1:8080
+          # Both sitemaps list the same URLs; IndexNow key and llms.txt are served as plain text.
+          diff <(grep -o '<loc>[^<]*' sitemap.xml) <(grep -o '<loc>[^<]*' sitemap-all.xml)
+          for f in llms.txt $(ls | grep -E '^[0-9a-f]{32}\.txt$'); do test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/$f)" = "200"; done
           echo 'PHP smoke tests passed.'
       - name: Upload server log on failure
         if: failure()

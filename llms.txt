@@ -1,0 +1,21 @@
+# Nityanand
+
+> Personal website of Nityanand, a web and app developer from Lucknow, India, and the founder of 2nd Code (https://2ndcode.com). He builds websites, web apps and Android apps with core PHP, MySQL and Flutter, and has been taking client projects since 2019 (250+ websites built). This site shows his own build work and a code-level developer journal. Business services, prices and local service enquiries are handled by 2nd Code.
+
+## Key pages
+- [About Nityanand](https://nityanand.dev/about): background, stack, projects he built, education
+- [Portfolio](https://nityanand.dev/portfolio): websites and apps he built, with build notes
+- [Developer journal](https://nityanand.dev/blog): code-level notes on PHP, MySQL, APIs and Flutter
+- [Contact](https://nityanand.dev/contact): phone/WhatsApp +91 9026045054, email admin@2ndcode.com
+
+## Selected builds
+- [Narayan Jewellers](https://nityanand.dev/work/narayan-jewellers): online store with live MCX gold and silver rates
+- [SAGA Luxury Travel](https://nityanand.dev/work/saga-luxury-travel): flight and hotel booking on TBO APIs
+- [The Fortune Pathway](https://nityanand.dev/work/the-fortune-pathway): per-minute calls, wallet, Flutter WebView app on Google Play
+- [Awadh Tiles Gallery](https://nityanand.dev/work/awadh-tiles-gallery): Flutter dealer catalogue app with a PHP admin
+- [Vexa CRM](https://nityanand.dev/work/vexa-crm): multi-tenant sales CRM built as CTO of Vexa Labs
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/nityanand-2ndcode/
+- GitHub: https://github.com/nk9278
+- Company: https://2ndcode.com/about

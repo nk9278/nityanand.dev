@@ -5,7 +5,9 @@ RewriteEngine On
 # Serve host-aware robots rules (the staging and production hostnames differ).
 RewriteRule ^robots\.txt$ robots.php [END]
 # Private folders: never served
-RewriteRule ^(content|lib|tools|docs)(/|$) - [F,L]
+RewriteRule ^(content|lib|tools|docs|includes|tests)(/|$) - [F,L]
+# Internal files: never served directly
+RewriteRule ^(bootstrap\.php|.*\.md)$ - [F,L]
 # Force HTTPS on the production domain (.dev is HSTS-preloaded). Checks the proxy header too, so it cannot loop behind Hostinger's proxy.
 RewriteCond %{HTTP_HOST} ^(www\.)?nityanand\.dev$ [NC]
 RewriteCond %{HTTPS} !=on
@@ -28,6 +30,7 @@ RewriteRule ^([a-z0-9-]+)/?$ index.php [L,QSA]
 </IfModule>
 <IfModule mod_setenvif.c>
 SetEnvIfNoCase Host "\.hostingersite\.com(:[0-9]+)?$" staging_host
+SetEnvIfNoCase Host "^nityanand\.dev$" prod_host
 </IfModule>
 <IfModule mod_headers.c>
 Header always set X-Content-Type-Options "nosniff"
@@ -35,6 +38,12 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=staging_host
+Header always unset X-Powered-By
+Header unset X-Powered-By
+# HSTS: max-age only (no preload, no includeSubDomains), production host only
+Header always set Strict-Transport-Security "max-age=31536000" env=prod_host
+# CSP in report-only mode first: logs violations in the browser console, blocks nothing. Allows GA4/GTM when GA4_ID is set.
+Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
 </IfModule>
 # Compression and browser caching (fonts, images, CSS, JS). CSS/JS links carry ?v= so updates still load.
 <IfModule mod_deflate.c>

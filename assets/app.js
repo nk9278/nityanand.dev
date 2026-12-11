@@ -15,3 +15,4 @@ if(err&&st){try{const d=JSON.parse(st.getItem(k)||'{}');names.forEach(n=>{if(f.e
 else if(st&&location.pathname==='/thank-you'){try{st.removeItem(k)}catch(e){}}})();
 // Close the mobile menu when keyboard focus leaves it.
 if(n&&t)n.addEventListener('focusout',e=>{if(n.classList.contains('open')&&!n.contains(e.relatedTarget)&&e.relatedTarget!==t){t.setAttribute('aria-expanded','false');n.classList.remove('open')}});
+document.addEventListener('click',e=>{const b=e.target.closest('a.button,a.under');if(b&&window.gtag&&!/^(https:\/\/wa\.me|tel:)/.test(b.getAttribute('href')||''))gtag('event','cta_click',{link_text:b.textContent.trim().slice(0,60),page_path:location.pathname})});

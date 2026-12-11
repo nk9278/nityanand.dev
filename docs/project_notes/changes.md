@@ -1,5 +1,14 @@
 # Changes (newest first)
 
+### 2026-12-11 - Implemented SEO audit (nityanand.dev_SEO_Audit.pdf), cross-checked with claude-seo rules
+- Files: index.php, content/blog.php, admin/index.php, bootstrap.php, robots.php, .htaccess, assets/style.css, assets/app.js, tools/build-sitemap.php, sitemap.xml, sitemap-all.xml (new), llms.txt (new), 954baa53559795e8a8588ef02cd0a08d.txt (new IndexNow key), includes/indexnow.php (new), tools/indexnow-cli.php (new), docs/README-INDEXING.txt (new), CI workflow
+- On-page: every title 50-60 chars and description 120-155 ($workMeta for case pages, 'seo_title' in blog posts for <title> only); robots meta "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"; visible breadcrumbs + BreadcrumbList; WebPage node (dateModified) on every page; CreativeWork on case pages; JSON-LD encoded with JF (HEX flags), FAQ text entity-decoded. Existing FAQPage kept (Google retired FAQ rich results; harmless).
+- Content/links: case pages get "More websites/apps I built" (3 related) → every page ≥3 inbound links; empty $caseResults/$caseShots slots for real results/screenshots; contact "What to send / What happens next"; About honest line (working since 2019, site live Dec 2026); author photo alt; HTML site map /sitemap (footer link).
+- Indexing: sitemap.xml + sitemap-all.xml (same 34 URLs, priorities), robots.txt one shared group (13 named bots) + both Sitemap lines, llms.txt, IndexNow key + indexnow_ping() + CLI, GSC_VERIFY const, GA4 cta_click event.
+- Security: X-Powered-By removed (PHP + .htaccess), HSTS max-age only on prod host, CSP-Report-Only, deny includes/ tests/ bootstrap.php *.md, /index.php 301 to /, admin noindex + 5 failed logins / 15 min lockout per IP.
+- QA: php -l 0 errors; 34/34 URLs 200, self-canonical, 1 H1, 0 duplicate titles/descriptions/H1s; min inbound links 3; 0 broken internal links; JSON-LD parses, no entities; sitemaps valid + equal; key file 200 text/plain; Lighthouse mobile 99-100 x4 on 7 pages; no overflow 360/390/1440.
+- Needs owner: GA4 ID, GSC verification, real screenshots/results per case, Play Store links, publish drafts, profile links back, switch CSP to enforced after 1-2 weeks.
+
 ### 2026-12-11 - Restored 2ndcode.com DB config fallback (enquiries must reach main DB now)
 - Files: lib/leads.php (nd_db_config_paths), docs/project_notes/*
 - What: Brought back the exact lookup from commit 922ae71: 1) ../nityanand-private/db-config.php (optional own INSERT-only user), 2) ../../2ndcode.com/public_html/storage/db-config.php. No credentials in Git.

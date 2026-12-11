@@ -62,3 +62,9 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - Routes now: /, /about, /portfolio (#websites, #apps), /work/{slug} (build story), /blog (+ scheduled/draft filter), /blog/{slug}, /contact, /privacy, /thank-you, /admin/. `$moved` in index.php = 301 map (old service/price/area/agency URLs → 2ndcode.com; renamed posts → new slugs).
 - `$projects` 8th element 'app' marks apps. Case text in `$caseStudyContent` (work, engineering, focus); h1 overrides in the case template.
 - content/areas.php deleted. content/blog.php: 'draft' => true or future 'date' = hidden.
+
+## 2026-12-11 audit implementation
+- `includes/indexnow.php` indexnow_ping(); `tools/indexnow-cli.php` (CLI only); key file `954baa53559795e8a8588ef02cd0a08d.txt` in root; `llms.txt` in root.
+- `tools/build-sitemap.php` writes sitemap.xml and sitemap-all.xml (run after adding pages/posts).
+- `docs/README-INDEXING.txt` → Search Console / Bing / IndexNow steps for the owner.
+- index.php consts: GA4_ID, GSC_VERIFY, JF (JSON flags). `$workMeta` = case page title/description. `$caseResults`/`$caseShots` = owner-filled slots.

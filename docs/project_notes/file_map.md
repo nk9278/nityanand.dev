@@ -39,7 +39,7 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `build-sitemap.php` → regenerates sitemap.xml (with lastmod) from metaMap, projects, blog, areas. RUN after adding pages: `php tools/build-sitemap.php`
 
 ## lib/  (blocked from web by lib/.htaccess)
-- `leads.php` → enquiry system: form options (ND_BUSINESS_TYPES/ND_TIMELINES/ND_BUDGETS), `nd_handle_enquiry()` (validate, rate limit 5/IP/hr, score hot/warm/cold), saves to leads.json + shared MySQL table `leads` (site='nityanand.dev'), `nd_leads()` for admin (DB, else JSON; syncs JSON→DB)
+- `leads.php` → enquiry system: form options (ND_BUSINESS_TYPES/ND_TIMELINES/ND_BUDGETS), `nd_handle_enquiry()` (validate, rate limit 5/IP/hr, score hot/warm/cold), saves to leads.json + shared MySQL table `leads` (site='nityanand.dev'), `nd_leads()` for admin (DB, else JSON; syncs JSON→DB). DB login lookup order (`nd_db_config_paths()`): 1) private `db-config.php`, 2) 2ndcode.com's `domains/2ndcode.com/public_html/storage/db-config.php` on the same Hostinger account. `nd_db_status()` shows the reason in admin.
 - `db-config.sample.php` → template for the real config (real file only on server: private folder `db-config.php`)
 
 ## admin/

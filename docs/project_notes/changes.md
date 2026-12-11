@@ -1,5 +1,9 @@
 # Changes (newest first)
 
+### 2026-12-11 - Enquiries now reach the shared DB without a separate config upload
+- Files: lib/leads.php, admin/index.php
+- What: DB login falls back to 2ndcode.com's server config (same Hostinger account, DB u750810714_2ndcode). Backup-file enquiries are copied into the DB on the next enquiry/admin visit. Admin shows connection status and reason. Tested with the user's SQL dump in a Hostinger-like folder layout.
+
 ### 2026-12-11 - Lucknow SEO build: blog, area pages, NAP, schema, 404 fix
 - Files: index.php, content/blog.php (new), content/areas.php (new), tools/build-sitemap.php (new), sitemap.xml (49 URLs + lastmod), .htaccess, assets/style.css
 - What: NAP everywhere = "LGF, Narayan Tower, Kanpur Road, Krishna Nagar, Lucknow, Uttar Pradesh, India - 226023", +91 9026045054, admin@2ndcode.com (footer, contact, schema). Home title now has "in Lucknow"; Lucknow page retitled as hub with areas list. Schema: Person + ProfessionalService graph (phone, full address, knowsAbout, GitHub/Fiverr sameAs), BreadcrumbList (work/blog/area), BlogPosting, Service per area, og:image size. Nav + footer Blog link; home "From the blog". .htaccess: www→bare 301, trailing-slash 301, blog/lucknow routes, block content/lib/tools/docs.

@@ -36,12 +36,36 @@ const ND_BUSINESS_TYPES = [
 const ND_TIMELINES = ['ASAP / within 2 weeks', 'Within a month', '1–3 months', 'Just exploring'];
 const ND_BUDGETS = ['Around ₹15,000', '₹15,000 – ₹50,000', '₹50,000 – ₹1,00,000', '₹1,00,000+', 'International ($)'];
 
+/** Where the DB login is looked for, in order. No password is ever stored in Git. */
+function nd_db_config_paths(): array {
+    $domains = dirname(__DIR__, 3);   // Hostinger: /home/<user>/domains/nityanand.dev/public_html/lib → /home/<user>/domains
+    return [
+        STORE . '/db-config.php',                                        // 1. nityanand.dev private folder
+        $domains . '/2ndcode.com/public_html/storage/db-config.php',      // 2. reuse 2ndcode.com's server config (same Hostinger account, same DB)
+    ];
+}
+
 function nd_db_config(): array {
     static $cfg = null;
     if ($cfg !== null) return $cfg;
-    $f = STORE . '/db-config.php';
-    $c = is_file($f) ? (include $f) : [];
-    return $cfg = is_array($c) ? $c : [];
+    foreach (nd_db_config_paths() as $i => $f) {
+        if (@is_file($f) && @is_readable($f)) {
+            $c = include $f;
+            if (is_array($c) && !empty($c['db_name']) && !empty($c['db_user'])) {
+                $GLOBALS['ND_DB_SOURCE'] = $i === 0 ? 'nityanand.dev private config' : '2ndcode.com config';
+                // Only the DB login is used; other keys (API keys etc.) are ignored.
+                return $cfg = ['db_host' => $c['db_host'] ?? 'localhost', 'db_name' => $c['db_name'], 'db_user' => $c['db_user'], 'db_pass' => $c['db_pass'] ?? ''];
+            }
+        }
+    }
+    $GLOBALS['ND_DB_ERROR'] = 'No database config found';
+    return $cfg = [];
+}
+
+/** Short reason shown in the admin when the database is not connected (no secrets). */
+function nd_db_status(): string {
+    if (nd_db()) return 'Database connected (' . ($GLOBALS['ND_DB_SOURCE'] ?? 'config') . ')';
+    return 'Database not connected: ' . ($GLOBALS['ND_DB_ERROR'] ?? 'unknown error') . ' — enquiries are kept in the backup file';
 }
 
 /** PDO connection to the shared enquiries database, or null if not configured / not reachable. */
@@ -62,6 +86,7 @@ function nd_db(): ?PDO {
         nd_db_schema($pdo);
     } catch (Throwable $e) {
         error_log('nityanand lead DB: ' . $e->getMessage());
+        $GLOBALS['ND_DB_ERROR'] = $e instanceof PDOException ? 'login or host rejected (SQLSTATE ' . $e->getCode() . ')' : 'connection failed';
         $pdo = null;
     }
     return $pdo;
@@ -200,7 +225,7 @@ function nd_handle_enquiry(): void {
     $savedJson = writej(LEADS, $leads);
     $savedDb = false;
     if ($db = nd_db()) {
-        try { nd_db_insert($db, $lead); $savedDb = true; } catch (Throwable $e) { error_log('nityanand lead DB insert: ' . $e->getMessage()); }
+        try { nd_db_insert($db, $lead); $savedDb = true; nd_db_sync_json(); } catch (Throwable $e) { error_log('nityanand lead DB insert: ' . $e->getMessage()); }
     }
     if (!$savedJson && !$savedDb) { http_response_code(500); exit('Could not save your enquiry. Please WhatsApp me on +91 9026045054.'); }
     header('Location: /thank-you', true, 303);

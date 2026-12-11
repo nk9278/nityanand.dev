@@ -23,3 +23,4 @@
 - 2026-12-11: Blog/area topics on nityanand.dev are person/experience-led and must not target the same keywords as 2ndcode.com posts (cost guides, how-to-choose, industry guides, 2nd Code's area list).
 - 2026-12-11: Area pages live at /lucknow/{area}; hub = /web-developer-lucknow. Max ~30 area pages, each with unique angle (doorway-page risk).
 - 2026-12-11: No HTTP→HTTPS rewrite in .htaccess (loop risk behind Hostinger proxy) — use hPanel "Force HTTPS" instead. www→bare is done in .htaccess.
+- 2026-12-11: DB password is NOT committed to Git; nityanand.dev reuses 2ndcode.com's server-side db-config.php (only db_* keys read).

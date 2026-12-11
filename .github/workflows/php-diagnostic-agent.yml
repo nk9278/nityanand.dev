@@ -56,7 +56,7 @@ jobs:
           staging_html=$(curl --fail --silent --show-error -H 'Host: content-lightsteelblue-heron-04.hostingersite.com' http://127.0.0.1:8080/)
           printf '%s' "$staging_html" | grep -q 'content="noindex,nofollow,noarchive"'
           production_html=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/)
-          printf '%s' "$production_html" | grep -q 'content="index,follow,max-image-preview:large"'
+          printf '%s' "$production_html" | grep -q 'content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"'
           staging_robots=$(curl --fail --silent --show-error -H 'Host: content-lightsteelblue-heron-04.hostingersite.com' http://127.0.0.1:8080/robots.php)
           printf '%s' "$staging_robots" | grep -q 'Disallow: /'
           production_robots=$(curl --fail --silent --show-error -H 'Host: nityanand.dev' http://127.0.0.1:8080/robots.php)

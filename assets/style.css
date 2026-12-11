@@ -113,3 +113,17 @@ h2{font-size:clamp(36px,4.3vw,58px);margin:0 0 24px}
 .glance th{width:220px;padding-right:24px;font-size:14px}.glance td{color:#4a4a4a}
 @media(max-width:1000px){.postlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.postlist{grid-template-columns:1fr}.glance th{width:auto;display:block;padding-bottom:0;border:0}.glance td{display:block;padding-top:4px}}
+/* 2026-12-11: Statiq-style type — Inter headlines (medium weight, tight), mono uppercase labels, 2nd Code red only on logo dot and label dots */
+:root{--brand:#cf1f3c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+body{font-size:17px;line-height:1.65}
+h1,h2{font-weight:560;letter-spacing:-.04em;line-height:1.04}
+h1{font-size:clamp(46px,6.4vw,84px)}
+h3,.svc h3,.steps h3,.postlist h3,.project-card-copy h3{font-weight:600;letter-spacing:-.02em}
+.lead{color:#2f2f2f;line-height:1.6}.hero .lead{color:#d6d6d6}
+.logo{font-weight:800}.logo span{color:var(--brand)}
+.eyebrow,.preview-kicker,.project-card-copy>small,.postlist small,.panel small,.num,.live-label{font-family:var(--mono);font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow{font-size:12px}
+.eyebrow::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brand);margin-right:14px;vertical-align:2px}
+.strip span::before{background:var(--brand);border-radius:50%}
+.button,.under,.project-details,.form button,.adminbox button,.preview-action{font-weight:600}
+.stats b,.preview-screen strong{font-weight:600}

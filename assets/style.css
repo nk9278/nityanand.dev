@@ -127,3 +127,15 @@ h3,.svc h3,.steps h3,.postlist h3,.project-card-copy h3{font-weight:600;letter-s
 .strip span::before{background:var(--brand);border-radius:50%}
 .button,.under,.project-details,.form button,.adminbox button,.preview-action{font-weight:600}
 .stats b,.preview-screen strong{font-weight:600}
+/* 2026-12-11: mobile menu button — logo colours: black lines, red short line; turns into a black X when open */
+@media(max-width:800px){
+.toggle{width:44px;height:44px;padding:0;border:0;background:transparent;position:relative;cursor:pointer}
+.toggle i,.toggle i::before,.toggle i::after{position:absolute;right:8px;height:2px;background:var(--ink);transition:transform .2s,width .2s,background .2s}
+.toggle i{top:21px;width:26px}
+.toggle i::before,.toggle i::after{content:"";right:0}
+.toggle i::before{top:-8px;width:26px}
+.toggle i::after{top:8px;width:14px;background:var(--brand)}
+.toggle[aria-expanded="true"] i{background:transparent}
+.toggle[aria-expanded="true"] i::before{transform:translateY(8px) rotate(45deg)}
+.toggle[aria-expanded="true"] i::after{width:26px;background:var(--ink);transform:translateY(-8px) rotate(-45deg)}
+}

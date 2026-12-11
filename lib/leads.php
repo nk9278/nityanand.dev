@@ -12,7 +12,8 @@ declare(strict_types=1);
  * DB login lives ONLY on the server in STORE/db-config.php (private folder, never in Git).
  * See lib/db-config.sample.php.
  *
- * Needs bootstrap.php or index.php first (STORE, LEADS, readj, writej, validcsrf).
+ * Needs bootstrap.php or index.php first (STORE, LEADS, readj, writej).
+ * Public forms use a signed token (nd_form_token) instead of a session, so public pages carry no cookie and can be cached.
  */
 
 date_default_timezone_set('Asia/Kolkata');   // same as 2ndcode.com, so created_at matches its admin
@@ -34,7 +35,42 @@ const ND_BUSINESS_TYPES = [
     'Ayurveda, herbal or wellness brand',
 ];
 const ND_TIMELINES = ['ASAP / within 2 weeks', 'Within a month', '1–3 months', 'Just exploring'];
-const ND_BUDGETS = ['Around ₹15,000', '₹15,000 – ₹50,000', '₹50,000 – ₹1,00,000', '₹1,00,000+', 'International ($)'];
+const ND_BUDGETS = ['Under ₹15,000', '₹15,000 – ₹50,000', '₹50,000 – ₹1,00,000', '₹1,00,000+', 'International ($)'];
+
+/** Secret for signing public form tokens; created once in private storage. */
+function nd_form_secret(): string {
+    static $k = null;
+    if ($k !== null) return $k;
+    $f = STORE . '/form-secret.txt';
+    $k = is_file($f) ? trim((string) @file_get_contents($f)) : '';
+    if (strlen($k) < 32) {
+        $k = bin2hex(random_bytes(32));
+        if (@file_put_contents($f, $k, LOCK_EX) !== false) @chmod($f, 0600);
+        else $k = hash('sha256', __DIR__ . php_uname() . (string) @filemtime(__FILE__));   // read-only storage fallback
+    }
+    return $k;
+}
+/** Stateless anti-forgery token: timestamp + HMAC. Valid for 2 days. */
+function nd_form_token(?int $t = null): string {
+    $t = $t ?? time();
+    return $t . '.' . hash_hmac('sha256', 'enquiry|' . $t, nd_form_secret());
+}
+function nd_form_token_ok(string $tok): bool {
+    if (!preg_match('/^(\d{10})\.([a-f0-9]{64})$/', $tok, $m)) return false;
+    $age = time() - (int) $m[1];
+    return $age >= 0 && $age < 172800 && hash_equals(nd_form_token((int) $m[1]), $tok);
+}
+/** Page the form was sent from (hidden field), else '/contact'. */
+function nd_form_page(): string {
+    $p = (string) ($_POST['page'] ?? '');
+    return preg_match('#^/[a-z0-9/-]{0,120}$#', $p) ? $p : '/contact';
+}
+/** Send the visitor back to the form with a short reason shown inline. */
+function nd_form_fail(string $code, int $status): void {
+    http_response_code($status);
+    header('Location: ' . nd_form_page() . '?enquiry=' . $code . '#enquiry', true, 303);
+    exit;
+}
 
 /** Where the DB login is looked for, in order. No password is ever stored in Git. */
 function nd_db_config_paths(): array {
@@ -184,7 +220,7 @@ function nd_rate_ok(string $ip): bool {
  * Redirects to /thank-you on success; otherwise sends an error and exits.
  */
 function nd_handle_enquiry(): void {
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !validcsrf()) { http_response_code(400); exit('Session expired. Please go back, refresh the page and try again.'); }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !nd_form_token_ok((string) ($_POST['csrf'] ?? ''))) nd_form_fail('expired', 303);
     if (!empty($_POST['company_website']) || !empty($_POST['website'])) { header('Location: /thank-you', true, 303); exit; }   // spam trap
     $clean = fn(string $k, int $max) => trim(mb_substr((string) preg_replace('/[\r\n\t]+/', ' ', (string) ($_POST[$k] ?? '')), 0, $max));
     $pick = fn(string $k, array $allowed) => in_array((string) ($_POST[$k] ?? ''), $allowed, true) ? (string) $_POST[$k] : '';
@@ -203,15 +239,15 @@ function nd_handle_enquiry(): void {
         'business' => mb_substr($pick('business', ND_BUSINESS_TYPES), 0, 60),
         'location' => $clean('location', 60),
         'message'  => trim(mb_substr((string) ($_POST['message'] ?? ''), 0, 2000)),
-        'source'   => mb_substr((string) ($_SERVER['HTTP_REFERER'] ?? '/contact'), 0, 255),
+        'source'   => nd_form_page(),
         'cluster'  => 'contact',
         'consent'  => !empty($_POST['consent']) ? 'yes' : 'no',
         'ip'       => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
     ];
     if ($lead['name'] === '' || $lead['phone'] === '' || $lead['consent'] !== 'yes') {
-        http_response_code(422); exit('Please enter your name and a valid 10-digit phone / WhatsApp number.');
+        nd_form_fail('details', 303);
     }
-    if (!nd_rate_ok($lead['ip'])) { http_response_code(429); exit('Too many enquiries from your connection. Please WhatsApp me on +91 9026045054.'); }
+    if (!nd_rate_ok($lead['ip'])) nd_form_fail('limit', 303);
 
     // Lead score — same rule as 2ndcode.com/lead
     $score = 0;
@@ -227,7 +263,7 @@ function nd_handle_enquiry(): void {
     if ($db = nd_db()) {
         try { nd_db_insert($db, $lead); $savedDb = true; nd_db_sync_json(); } catch (Throwable $e) { error_log('nityanand lead DB insert: ' . $e->getMessage()); }
     }
-    if (!$savedJson && !$savedDb) { http_response_code(500); exit('Could not save your enquiry. Please WhatsApp me on +91 9026045054.'); }
+    if (!$savedJson && !$savedDb) nd_form_fail('save', 303);
     header('Location: /thank-you', true, 303);
     exit;
 }

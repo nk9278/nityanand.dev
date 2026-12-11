@@ -34,6 +34,8 @@ jobs:
           file --mime-type founder-portrait.jpg | grep -q 'image/jpeg'
           ! grep -R "ee23b0c7f4e0ca6191b154457964019573f3dfe8ed14471f" --include='*.php' .
           ! grep -R "<iframe" --include='*.php' .
+      - name: Form token self-check
+        run: php -d zend.assertions=1 -d assert.exception=1 tests/form-token.php
       - name: Smoke test homepage, local landing, services, portfolio and admin
         shell: bash
         run: |
@@ -43,7 +45,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl --silent --output /dev/null http://127.0.0.1:8080/ && break || sleep 1; done
-          for path in / /web-developer-lucknow /website-development /web-app-development /android-app-development /custom-software-development /portfolio /contact; do
+          for path in / /web-developer-lucknow /website-development /web-app-development /android-app-development /custom-software-development /portfolio /contact /pricing /about; do
             code=$(curl --silent --output /tmp/page.html --write-out '%{http_code}' "http://127.0.0.1:8080$path")
             test "$code" = "200"
             grep -q '<title>' /tmp/page.html

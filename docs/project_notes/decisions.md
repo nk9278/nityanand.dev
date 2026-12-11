@@ -24,3 +24,10 @@
 - 2026-12-11: Area pages live at /lucknow/{area}; hub = /web-developer-lucknow. Max ~30 area pages, each with unique angle (doorway-page risk).
 - 2026-12-11: No HTTP→HTTPS rewrite in .htaccess (loop risk behind Hostinger proxy) — use hPanel "Force HTTPS" instead. www→bare is done in .htaccess.
 - 2026-12-11: DB password is NOT committed to Git; nityanand.dev reuses 2ndcode.com's server-side db-config.php (only db_* keys read).
+- 2026-12-11: Keyword map — home owns "freelance web developer in Lucknow"; /web-developer-lucknow owns "website developer in Lucknow"; /pricing owns freelance price queries (2ndcode.com/pricing keeps company price queries).
+- 2026-12-11: Freelance prices slightly below 2nd Code: Starter ₹12,000, Business ₹12k–40k, Store ₹40k–85k, Custom ₹85k+ (+ GST via 2nd Code). User approved "thoda kam".
+- 2026-12-11: No session on public pages; enquiry form uses stateless HMAC token (lib/leads.php nd_form_token, secret in STORE/form-secret.txt). Admin keeps its session via bootstrap.php.
+- 2026-12-11: Schema = Person (#person) + 2nd Code Organization (#organization). No ProfessionalService/LocalBusiness on nityanand.dev (one GBP: 2nd Code).
+- 2026-12-11: Consent stays hidden field + notice text (user's earlier choice); 2ndcode.com uses a checkbox — revisit if DPDP rules tighten.
+- 2026-12-11: Fonts and text sizes are fixed by the user; only form inputs went to 16px to stop iOS zoom.
+- 2026-12-11: Rejected after debate: llms.txt, new @nityanand.dev mailbox, sameAs to other organisations, non-sticky header, font-weight refactor.

@@ -4,7 +4,7 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 
 ## Root
 - ROUTES: /, /about, /services, /portfolio, /agencies, /contact, /privacy, /pricing, /thank-you, 5 service pages (incl. /web-developer-lucknow = Lucknow hub + areas list), /work/{slug}, /blog, /blog/{slug}, /lucknow/{area}. Unknown → real 404 (status set before head()).
-- `index.php` → the whole public site (single file, ~230 lines). Sections by line:
+- `index.php` → the whole public site (no session; GA4_ID const at top; wa() builds page-specific WhatsApp links; requires lib/leads.php) (single file, ~230 lines). Sections by line:
   - 1–15: setup (private storage path, session, helpers h/readj/writej/csrf/logged — duplicated from bootstrap.php)
   - ~16–35: `$projects` array — 19 portfolio entries [name, slug, url, type, summary, tech, year]
   - ~36–40: `$services` array (4 services)
@@ -53,5 +53,7 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `docs/.htaccess` → blocks public access to docs/ (project notes)
 
 ## CI / tests
+- `tests/form-token.php` → assert self-check for the signed form token + page-field validation
+- `og-image.jpg` (root) → 1200x630 social share image used in og:image/twitter:image
 - `.github/workflows/php-diagnostic-agent.yml` → PHP 8.1–8.4 lint, required files, portrait JPEG, no debug token/iframes, robots smoke tests
 - `tests/router.php` → router for `php -S` built-in server tests

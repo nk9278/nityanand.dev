@@ -139,3 +139,34 @@ h3,.svc h3,.steps h3,.postlist h3,.project-card-copy h3{font-weight:600;letter-s
 .toggle[aria-expanded="true"] i::before{transform:translateY(8px) rotate(45deg)}
 .toggle[aria-expanded="true"] i::after{width:26px;background:var(--ink);transform:translateY(-8px) rotate(-45deg)}
 }
+/* 2026-12-11: SEO/UX pass — hero layout, readable dark cards, 44px targets, pricing packs. Fonts and text sizes unchanged. */
+.hero{grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);grid-template-areas:"copy portrait" "stats portrait";row-gap:0}
+.hero-copy{grid-area:copy}.hero .portrait{grid-area:portrait}.hero .stats{grid-area:stats;align-self:start}
+.hero .clients{margin:26px 0 0;color:#a9a9a9;font-size:14px}.hero .clients a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.under{min-height:44px;align-items:center;display:inline-flex}
+.preview-action,.project-details{min-height:44px;display:inline-flex;align-items:center}
+.project-details{padding:0 2px}
+.project-preview{height:150px}.preview-screen{padding:44px 22px 16px;justify-content:center}
+.section.dark .project-card-copy>small,.section.dark .project-tech{color:#a9a9a9}
+.form input,.form select,.form textarea{font-size:16px}
+.form-error{margin:0;padding:12px 14px;border-left:3px solid var(--brand);background:#fff;color:#111;font-weight:600}
+.faq summary{padding:8px 0;min-height:44px;align-items:center}
+.footer a{padding:6px 0}.footer .nap{font-weight:600}
+.cta .direct a{padding:6px 0}
+.note a{display:inline-block;padding:4px 0}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pack{border:1px solid var(--line);padding:26px 22px;display:flex;flex-direction:column;position:relative;background:#fff}
+.pack-pop{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pack-tag{position:absolute;top:-11px;left:22px;background:var(--ink);color:#fff;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:6px 8px}
+.pack h2{font-size:24px;margin:0 0 6px}.pack-for{color:#4a4a4a;font-size:15px;margin:0 0 16px}
+.pack-price{font-size:clamp(22px,1.9vw,27px);white-space:nowrap;font-weight:600;letter-spacing:-.03em;margin:0}
+.pack-meta{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 16px}
+.pack ul{padding-left:18px;margin:0 0 20px;color:#333;font-size:15px}.pack li{margin:4px 0}
+.pack .button{margin-top:auto;margin-right:0}
+.button.light-on-white{background:#fff;color:var(--ink)}.button.light-on-white:hover{background:var(--ink);color:#fff}
+.section.columns>aside{display:flex;flex-direction:column;gap:22px}
+@media(max-width:1000px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;grid-template-areas:"copy" "portrait" "stats"}.hero .portrait{max-width:300px;margin-top:8px}.hero .stats{margin-top:40px}}
+@media(max-width:560px){.packs{grid-template-columns:1fr}.hero .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero .stats b{font-size:20px}.hero .stats small{font-size:12px;line-height:1.35}}
+.browser-domain{color:#5e5e5e}
+.preview-product{background:#555}

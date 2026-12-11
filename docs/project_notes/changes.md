@@ -1,5 +1,11 @@
 # Changes (newest first)
 
+### 2026-12-11 - SEO + conversion pass after 12-agent debate review (target: Lighthouse 90+ everywhere)
+- Files: index.php, lib/leads.php, assets/style.css, assets/app.js, .htaccess, tools/build-sitemap.php, sitemap.xml, og-image.jpg (new), tests/form-token.php (new), CI workflow
+- What: Keyword map: home = "freelance web developer in Lucknow", /web-developer-lucknow = "website developer in Lucknow" (+ areas), /pricing = freelance prices. Real /pricing page with 4 packages (₹12,000 / ₹12k–40k / ₹40k–85k / ₹85k+ + GST, a little under 2ndcode.com), FAQ + Offer/FAQ schema. Schema: Person + 2nd Code Organization (@id https://2ndcode.com/#organization), ProfessionalService removed (clashed with the 2nd Code GBP NAP). Session no longer started on public pages (cacheable, no cookie); form uses a signed HMAC token. Form: budget select, source page field, inline errors via ?enquiry=code (no personal data in URL), pattern on phone. Every wa.me link carries a page-specific message. Forms added to service pages, case studies, about, pricing. Thank-you = noindex + WhatsApp button. Case studies rewritten first person, accurate "My role", no "Year not specified". About expanded + ProfilePage. Blog posts auto-link case studies they mention. Footer NAP "Nityanand · 2nd Code". 1200x630 OG image. Inputs 16px (iOS zoom), dark-card contrast, 44px targets, slimmer project cards, mobile hero order text → photo → stats. Images cached 1 year. Optional GA4 (GA4_ID const) with wa/tel/form events.
+- Lighthouse (local, mobile): all pages perf 98–100, a11y 100, best practices 100, SEO 100 (thank-you SEO 66 by design: noindex).
+- Next / pending (owner): launch domain (SSL before DNS), Search Console + sitemap, test lead on live, Google reviews, GBP link for contact map, GA4 ID, Skillshop certificate link.
+
 ### 2026-12-11 - New high-quality founder photo
 - Files: founder-portrait.jpg, founder-portrait.webp, assets/founder-portrait.webp, index.php (picture tag, preload, og:image size), assets/style.css
 - What: User's new 720x900 photo replaces the 280x350 one; WebP placeholders replaced with the real photo.

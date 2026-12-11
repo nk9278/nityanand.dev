@@ -4,7 +4,12 @@
 declare(strict_types=1);
 $root = dirname(__DIR__);
 $src = (string) file_get_contents($root . '/index.php');
-$today = date('Y-m-d');
+// lastmod = last commit date of the file the page lives in (blog posts use their own date), not "today".
+$changed = function (string $file) use ($root): string {
+    $d = trim((string) @shell_exec('git -C ' . escapeshellarg($root) . ' log -1 --format=%cs -- ' . escapeshellarg($file) . ' 2>/dev/null'));
+    return preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) ? $d : date('Y-m-d', (int) filemtime($root . '/' . $file));
+};
+$today = $changed('index.php');
 $urls = [];
 preg_match('/\$metaMap=\[(.*?)\n\];/s', $src, $m);
 preg_match_all("/^'([a-z0-9-]*)'=>\[/m", $m[1] ?? '', $mm);
@@ -13,7 +18,7 @@ preg_match('/\$projects=\[(.*?)\n\];/s', $src, $p);
 preg_match_all("/^\['[^']*','([a-z0-9-]+)'/m", $p[1] ?? '', $pp);
 foreach ($pp[1] as $slug) $urls['/work/' . $slug] = $today;
 foreach (require $root . '/content/blog.php' as $slug => $post) $urls['/blog/' . $slug] = $post['updated'] ?? $post['date'];
-foreach (array_keys(require $root . '/content/areas.php') as $slug) $urls['/lucknow/' . $slug] = $today;
+foreach (array_keys(require $root . '/content/areas.php') as $slug) $urls['/lucknow/' . $slug] = $changed('content/areas.php');
 $x = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
 foreach ($urls as $u => $d) $x .= '<url><loc>https://nityanand.dev' . ($u === '/' ? '/' : $u) . "</loc><lastmod>$d</lastmod></url>\n";
 $x .= "</urlset>\n";

@@ -22,14 +22,14 @@ PHP 8.1+, no database (JSON storage), no framework. Repo: github.com/nk9278/nity
 - `robots.php` → host-aware robots.txt (staging *.hostingersite.com = disallow all); `robots.txt` is rewritten to it
 - `.htaccess` → rewrites (/admin, /work/slug, /slug → index.php), security headers, staging noindex header
 - `sitemap.xml` → core routes + 19 project URLs (update when routes/projects change)
-- `founder-portrait.jpg` (REAL photo, 280x350) / `.webp` (blank grey placeholder — don't use), `favicon.svg`, `site.webmanifest` → assets (portrait must stay JPEG at root, CI checks it)
+- `founder-portrait.jpg` + `.webp` (real photo, 720x900; home uses <picture> webp + jpg fallback with ?v=2 — bump ?v when replacing), `favicon.svg`, `site.webmanifest` → assets (portrait must stay JPEG at root, CI checks it)
 - `README.md`, `DEPLOYMENT.md`, `SEO-IMPLEMENTATION.md` → docs
 
 ## assets/
 - `style.css` → all styles (strict B&W; Inter only, bold headings like the original — user preferred it over the serif; 2026-12-11 refresh block at the end)
 - `fonts/` → self-hosted Inter variable woff2 + licence
 - `app.js` → mobile menu toggle (closes on link tap / Escape)
-- `founder-portrait.webp` → duplicate portrait
+- `founder-portrait.webp` → copy of the portrait (720x900)
 
 ## content/  (blocked from web)
 - `blog.php` → 10 first-person posts: slug => title, desc, date, tag, related, body (HTML). Topics must NOT overlap 2ndcode.com blog (no cost guides / how-to-choose posts).

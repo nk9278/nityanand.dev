@@ -1,5 +1,9 @@
 # Changes (newest first)
 
+### 2026-12-11 - New high-quality founder photo
+- Files: founder-portrait.jpg, founder-portrait.webp, assets/founder-portrait.webp, index.php (picture tag, preload, og:image size), assets/style.css
+- What: User's new 720x900 photo replaces the 280x350 one; WebP placeholders replaced with the real photo.
+
 ### 2026-12-11 - Enquiries now reach the shared DB without a separate config upload
 - Files: lib/leads.php, admin/index.php
 - What: DB login falls back to 2ndcode.com's server config (same Hostinger account, DB u750810714_2ndcode). Backup-file enquiries are copied into the DB on the next enquiry/admin visit. Admin shows connection status and reason. Tested with the user's SQL dump in a Hostinger-like folder layout.
